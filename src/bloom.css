@@ -1,0 +1,26 @@
+html,body,#root{height:auto!important;overflow:visible!important;background:#f7f8f3}
+.student{color:#153e3a;max-width:916px;margin:auto;font-family:system-ui,sans-serif}
+.student [hidden]{display:none!important}
+.student .mast,.student nav,.student .mast strong,.student nav button{display:flex;align-items:center;gap:10px}
+.student .mast{padding:16px 4%;justify-content:space-between}
+.mast strong{letter-spacing:.14em}
+.student button{font:inherit;cursor:pointer;background:transparent;border:none;color:inherit;min-height:44px;padding:8px 12px}
+.student nav{justify-content:space-evenly;background:white;padding:6px;border:1px solid #dae3db;border-radius:18px;margin:0 3%}
+.student nav button{justify-content:center;flex:1;font-size:14px;font-weight:600;border-radius:12px}
+.student nav [aria-current],.student .download{background:#075d57;color:white}
+.student .today{padding-top:24px}
+.student a{color:#075d57;text-decoration:underline;font-weight:650}
+.student .plan,.student .planner{padding:clamp(15px,3vw,30px);border:1px solid #dae3db;border-radius:20px;background:white;margin:20px 0}
+.planner fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+.planner legend{font-weight:700;padding:0;margin-bottom:5px}
+.planner input{width:100%;accent-color:#075d57;display:block}
+.student .planner button,.student .plan button{border-radius:12px;margin:3px;border:1px solid #c6d7cf;font-size:14px}
+.plan label{display:flex;align-items:start;gap:14px;border-top:1px solid #dae3db;padding:16px 0;font-size:14px}
+.plan input{width:21px;height:21px;accent-color:#075d57;flex-shrink:0}
+.plan blockquote{margin:12px 0;color:#075d57;font:20px/1.4 Georgia,serif}
+.student footer{color:#49635a;font-size:13px;margin:26px 0}
+@media(max-width:560px){.student nav{gap:0}.student nav button{flex-direction:column;gap:4px;font-size:12px;padding:6px 3px}.student .today{padding-bottom:24px}.student .quick button{padding-right:16px}}
+.student .mast strong{gap:5px;letter-spacing:.06em}
+.student .mast em{font:italic 600 21px Georgia,serif;letter-spacing:0;color:#357354}
+.student .mast strong svg{color:#357354;margin-right:3px}
+@media(max-width:380px){.student .mast button{font-size:14px;padding:5px}.student .mast strong{font-size:14px}}

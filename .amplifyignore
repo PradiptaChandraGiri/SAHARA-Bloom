@@ -1,0 +1,5 @@
+tests
+*.md
+.env*
+*.zip
+*.mp4
