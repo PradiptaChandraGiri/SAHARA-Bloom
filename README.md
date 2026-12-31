@@ -1,5 +1,9 @@
 # SAHARA Bloom
 
+[Open the live app on AWS Amplify](https://sahara-bloom.amplify.app/) · No sign-in required.
+
+Try **Study** with 20 minutes and low energy. Complete one step, check the remaining minutes and download the plan.
+
 A university student can use Bloom to plan a short study session between classes, keep a mood or movement journal and find support. The app runs in a browser without an account or database.
 
 ## Try it
