@@ -9,16 +9,21 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tests/study.mjs && node tests/journal.mjs && node tests/workout.mjs",
+    "test": "node tests/study.mjs && node tests/journal.mjs && node tests/workout.mjs && node tests/anxiety.mjs && node tests/dropout.mjs",
     "test:browser": "node tests/student-browser.mjs"
   },
   "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
     "lucide-react": "1.33.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "saxes": "6.0.0"
   },
   "devDependencies": {
+    "@emnapi/runtime": "1.11.3",
     "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "22.20.1",

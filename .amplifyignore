@@ -3,3 +3,9 @@ tests
 .env*
 *.zip
 *.mp4
+
+.secrets
+*.bin
+*.joblib
+.cursor
+tools

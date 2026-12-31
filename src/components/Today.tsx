@@ -70,9 +70,9 @@ export default function Today({go}:{go:(page:Page)=>void}){
   <div className="weekhead"><h3><CalendarDays size={17}/> Your last 7 days</h3><small>This tab only</small></div>
   <div className="days">{recentDays(now).map(date=>{
    const day=localDay(date), value=log[day]
-   return <button key={day} aria-pressed={day===selected} aria-label={day+' '+(value?moods[value.mood]:'no entry')} onClick={()=>select(day)}>
+   return <button key={day} aria-pressed={day===selected} title={day+' '+(value?moods[value.mood]:'no entry')} onClick={()=>select(day)}>
     {date.toLocaleDateString(undefined,{weekday:'short'})}
-    <span style={value?{background:colors[value.mood],color:'#163f3a'}:{}}>{date.getDate()}</span>
+    <span style={value?{background:colors[value.mood],color:'#163f3a'}:{}}>{date.getDate()}</span><small className='sr-only'> {day} {value?moods[value.mood]:'no entry'}</small>
    </button>
   })}</div>
   <details><summary>Journal privacy & storage</summary>

@@ -1,6 +1,9 @@
 import {useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Flower2,BookOpen,HeartHandshake,Sunrise,Activity} from 'lucide-react'
+import History from './components/History'
+import Academic from './components/Academic'
+import Anxiety from './components/Anxiety'
 import Today from './components/Today'
 import HealthJournal from './components/HealthJournal'
 import {plan,jobs,energy} from './utils/study'
@@ -50,12 +53,12 @@ function SaharaBloom(){
   <main className="today" key={revision}>
     <div hidden={page!==0}><Today go={p=>show(p==='health'?2:p==='checkin'?1:3)}/></div>
     <div hidden={page!==1}><Planner/></div>
-    <div hidden={page!==2}><h1>Your journal</h1><p>Enter daily totals or try a <a download="example.csv" href="data:text/csv,date%2Csteps%2Csleep_hours%0A2026-01-02%2C4200%2C7.5%0A2026-01-03%2C3800%2C6%0A2026-01-04%2C5400%2C8%0A2026-01-09%2C5200%2C7.5%0A2026-01-10%2C4100%2C7%0A2026-01-11%2C4800%2C8">fictional example CSV</a> with Import daily totals.</p><HealthJournal/></div>
+    <div hidden={page!==2}><h1>Your journal</h1><p>Enter daily totals or try a <a download="example.csv" href="data:text/csv,date%2Csteps%2Csleep_hours%0A2026-01-02%2C4200%2C7.5%0A2026-01-03%2C3800%2C6%0A2026-01-04%2C5400%2C8%0A2026-01-09%2C5200%2C7.5%0A2026-01-10%2C4100%2C7%0A2026-01-11%2C4800%2C8">fictional example CSV</a> with Import daily totals.</p><Anxiety support={()=>show(3)}/><Academic/><History/><HealthJournal/></div>
     <div hidden={page!==3}><h1>Talk to someone</h1>
      <p>If you need urgent help, contact your local emergency services. This page is not monitored.</p>
      <section className="plan"><h2>In India</h2><a href="tel:14416">Call Tele-MANAS · 14416</a><p>Talk with a mental health professional. Outside India, use your local support service.</p></section>
      <section className="plan"><h2>On campus</h2><p>Ask student services how to arrange a confidential appointment. You could start with these words.</p><blockquote>“I’ve had a difficult week and I’d like to talk to someone. When could we meet?”</blockquote></section></div>
-    <footer>SAHARA Bloom · Heal. Grow. Thrive. · No account needed. Your entries stay in this tab and clear on refresh. Downloads stay on your device. This tool does not provide medical advice.</footer>
+    <footer>SAHARA Bloom · Heal. Grow. Thrive. · No account needed. Unsaved entries clear on refresh. Cloud ratings persist until deleted. Downloads stay on your device. This tool does not provide medical advice.</footer>
   </main>
  </div>
 }

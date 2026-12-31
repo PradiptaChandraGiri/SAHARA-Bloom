@@ -4,13 +4,13 @@
 
 Try **Study** with 20 minutes and low energy. Complete one step, check the remaining minutes and download the plan.
 
-A university student can use Bloom to plan a short study session between classes, keep a mood or movement journal and find support. The app runs in a browser without an account or database.
+A university student can use Bloom to plan a short study session between classes, keep a mood or movement journal and find support. The app runs in a browser without signing in. Private history requires the optional Amplify backend.
 
 ## Try it
 
 Choose **Study**, set a time budget, choose an energy level and select **Write**. Mark a step complete and download the remaining checklist. In **Journal**, download the fictional CSV and import it under **Import daily totals**. Open the weekly report and review the example.
 
-Entries stay in memory. Refreshing or choosing **Clear session** clears the journal and the plan. Downloads remain on the device. Use fictional records on shared computers. The app does not diagnose conditions, monitor emergencies or sync wearable accounts.
+Guest entries stay in memory. Signed-in students can explicitly save a 1–10 self-rating to AWS. Delete saved rows separately and sign out on shared devices. Refreshing or choosing **Clear session** clears the journal and the plan. Downloads remain on the device. Use fictional records on shared computers. The app does not diagnose conditions, monitor emergencies or sync wearable accounts.
 
 ## Run locally
 
@@ -41,3 +41,56 @@ Use the repository root and amplify.jsonc for AWS Amplify. The default Vite buil
 Bloom is an independent derivative of the [SAHARA student platform](https://github.com/PradiptaChandraGiri/SAHARA). Its starting point was [the Bloom edition at fef149f](https://github.com/PradiptaChandraGiri/SAHARA/commit/fef149f97e1732a3e4a8bd77e5da466de71aad8a). This repository maintains its own React entry point, journal, study planner and tests. The original backend, models, authentication and native apps remain in SAHARA.
 
 Released under the [MIT License](LICENSE). Credit to the SAHARA contributors.
+## Anxiety scenarios and privacy
+
+Only three fictional scenarios are published. The original model weights and private dataset are excluded. Using the original Python model on one million supplied rows yielded a mean absolute error of 0.779 and 77.0% agreement with score bands. It recognized only 2,728 of 25,209 high-band rows. Unknown training overlap, continuous input ratings and unverified label provenance preclude claims of clinical validity. See anxiety-report.json.
+
+For offline reproduction use Python with scikit-learn==1.8.0, numpy, pandas and joblib. Only use the matching trusted originals.
+
+    python tools/benchmark.py ../SAHARA-main/sahara_backend/models/final_anxiety_model.pkl ../student_mental_health_burnout_1M.csv
+    python tools/export_model.py ../SAHARA-main/sahara_backend/models
+    node tools/scenarios.mjs
+
+The browser reads precomputed examples. No score is saved to cloud history. The optional history panel uses the Amplify Gen 3 backend URL and publishable key injected at build time. Without those variables the guest experience remains available. The migration limits reads and deletes to the owner and accepts only a rating on insert. Use synthetic data during testing. The preview privacy test creates and removes temporary accounts and must only be run with permission.
+
+## Offline research tools
+
+Use the Python dependencies above and a trusted SAHARA models folder. Keep input files outside this repository. Use fictional records during development.
+
+    python tools/evaluate.py ../SAHARA-main/sahara_backend/models anxiety ../anx-template.csv --template
+    python tools/evaluate.py ../SAHARA-main/sahara_backend/models anxiety ../holdout.csv
+    python tools/evaluate.py ../SAHARA-main/sahara_backend/models dropout ../academic.csv
+
+Use dropout instead of anxiety to create the second template. Supply all columns in training units. Remove target for dropout inference or supply Dropout, Enrolled or Graduate for evaluation. Anxiety target must be an independently observed score on the training scale. Check for overlap with training students before running. The evaluator checks shape and numeric completeness, not provenance or code ranges. Do not use results for enrollment or access decisions.
+
+    python tools/health_import.py ../export.xml ../days.csv --source Watch
+    python tools/health_import.py ../daily.json ../days.csv
+
+Use separate new output paths. Use your actual Apple sourceName. Steps use start date, asleep intervals use end date. Only dates with both fields are included. Check totals against the phone, especially across midnight. Android expects a prepared JSON array like [{"date":"2026-01-01","steps":100,"sleepMinutes":450}]. This is a custom interchange format. Import days.csv under Journal. No native permissions, background collection or automatic sync are implemented.
+
+Session history contains scenarios, not a longitudinal clinical record. Clear profile removes the history. The counselor summary is a shared-screen view. WhatsApp opens a generic draft. No third party gets an automatic message. Production multi-user features require consent, authenticated access, per-user isolation, revocation, retention rules and integration tests.
+
+## Academic progress experiment
+
+Open Journal → Academic progress → Compare outcomes. Inputs represent completed semesters. This is unsuitable for entry-time predictions. The browser retrieves only the model. Do not use scores for decisions about individuals.
+
+Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). [Predict Students’ Dropout and Academic Success](https://doi.org/10.24432/C5MC89). UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dataset retains its own license. We trimmed a header, renamed Target for the offline evaluator, selected six inputs for the browser and trained new random forests.
+
+Download the [original archive](https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip) as ../uci697.zip. Use the verified SAHARA schema file. With the Python dependencies above, run from the repository root:
+
+    python tools/train_dropout.py ../uci697.zip "../dropout_columns (2).pkl" ../uci-results
+    python tools/evaluate.py ../SAHARA-main/sahara_backend/models dropout ../uci-results/academic.csv
+    npm test
+    npm run build
+    npm run test:browser
+
+The first command creates the normalized CSV, Python models, browser forest, reference cases and dropout-report.json. The second checks compatibility with the older model. Its 81.1% agreement across all rows may include training examples and is not a validation score.
+
+The new models share one grouped holdout. Rows with identical six-field profiles stay together. Training used 3,539 records and testing used 885. Accuracy was 49.9% for the majority baseline, 79.9% for the full model and 77.9% for the browser model. The browser detected 235 of 284 dropout outcomes with 64 false positives. Only 37 of 159 enrolled outcomes were correctly identified. See the report for all three classes. These are internal results from one institution, not an independent university evaluation. Scores are uncalibrated.
+
+
+## Release review
+
+The two-account test in preview verified that each session showed only its own rating. Both fictional ratings and accounts were removed. This checks the tested paths only. A production privacy review and a retention policy are still needed before inviting students to share real health information.
+
+The npm production audit flags [GHSA-q747-mqgr-4gh7](https://github.com/advisories/GHSA-q747-mqgr-4gh7) via the Amplify authentication client. Bloom enables email and password only. Do not add phone authentication without reviewing the upstream fix. No clinical claims or automated intervention are supported.

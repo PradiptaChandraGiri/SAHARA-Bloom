@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Exam week",
+    "tip": "Ask a classmate to join you for a short study break.",
+    "score": 6.312,
+    "factors": [
+      "Exam pressure 9 → 5 · 0.02",
+      "Stress 9 → 5 · -2.54",
+      "Social support 2 → 5 · 0.02"
+    ]
+  },
+  {
+    "name": "Group project",
+    "tip": "Break one shared task into a ten-minute plan in Study.",
+    "score": 4.182,
+    "factors": [
+      "Exam pressure 7 → 5 · -0.04",
+      "Stress 6 → 5 · -0.71",
+      "Social support 8 → 5 · -0.04"
+    ]
+  },
+  {
+    "name": "Quiet week",
+    "tip": "Make space for a short pause before your next class.",
+    "score": 2.106,
+    "factors": [
+      "Exam pressure 3 → 5 · 0.02",
+      "Stress 3 → 5 · 1.32",
+      "Social support 7 → 5 · -0.00"
+    ]
+  }
+]

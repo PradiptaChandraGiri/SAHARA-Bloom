@@ -1,9 +1,21 @@
 {
   "name": "sahara-bloom",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
   "deploy": {
-    "install": "npm ci --ignore-scripts --no-audit --no-fund",
+    "install": "npm install --no-save --ignore-scripts --no-audit --no-fund",
     "build": "npm run build",
     "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "sahara-bloom",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
   },
   "spa_fallback": "/index.html"
 }

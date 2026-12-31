@@ -1,0 +1,26 @@
+{
+  "rows": 1000000,
+  "evaluated": 1000000,
+  "unique_inputs": 1000000,
+  "mae": 0.77906484523589,
+  "rmse": 0.9734798944796003,
+  "agreement": 0.770055,
+  "matrix": [
+    [
+      549834,
+      83657,
+      11
+    ],
+    [
+      122569,
+      217493,
+      1227
+    ],
+    [
+      632,
+      21849,
+      2728
+    ]
+  ],
+  "note": "Raw continuous inputs. Unknown overlap with original training data. No independent validation."
+}

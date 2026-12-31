@@ -24,3 +24,4 @@ html,body,#root{height:auto!important;overflow:visible!important;background:#f7f
 .student .mast em{font:italic 600 21px Georgia,serif;letter-spacing:0;color:#357354}
 .student .mast strong svg{color:#357354;margin-right:3px}
 @media(max-width:380px){.student .mast button{font-size:14px;padding:5px}.student .mast strong{font-size:14px}}
+details.plan, details.plan * {min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box;white-space:normal} details.plan textarea {display:block;width:100%} details.plan button {padding:10px;border:1px solid currentColor;border-radius:12px}
