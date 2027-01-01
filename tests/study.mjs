@@ -63,3 +63,27 @@ const csv='date,steps,sleep_hours\n2026-01-01,0,5\n2026-01-02,100,7\n2026-01-03,
 assert.match(insight(parseTotals(csv)),/Median sleep was 7/)
 assert.throws(()=>parseTotals(csv+'\n2026-01-01,0,5'))
 console.log('Exam dates, calendar, study backups and health imports passed')
+
+import {rescue,grade,attendance} from '../src/utils/life.ts'
+import {videoId,notes} from '../src/utils/lecture.ts'
+assert.equal(videoId('https://youtu.be/abcdefghijk?t=123'),'abcdefghijk')
+assert.equal(videoId('https://www.youtube.com/watch?v=abcdefghijk'),'abcdefghijk')
+assert.equal(videoId('https://youtube.com.example.com/watch?v=abcdefghijk'),'')
+const lines=notes('WEBVTT\n\n00:00:12.000 --> 00:00:17.000\nA graph contains vertices.\n\n00:01:00.000 --> 00:01:03.000\nEdges connect pairs of vertices.')
+assert.deepEqual(lines.map(l=>l.at),[12,60])
+assert.equal(notes('1\n00:01:07,200 --> 00:01:09,500\nA vertex is a node.')[0].at,67)
+assert.equal(notes('1:20\nA second example sentence.')[0].at,80)
+assert.throws(()=>notes(''))
+assert.equal(attendance(14,20,75).needed,4)
+assert.equal(attendance(14,20,100).needed,Infinity)
+assert.equal(attendance(22,20,75),null)
+assert.equal(grade(72,40,80),92)
+const day=rescue([lecture,{...lab,at:100*60000}],{2:60},0,180,25,5,0)
+assert.deepEqual(day.blocks.map(b=>[b.start/60000,b.end/60000]),[[0,20],[90,100]])
+assert.equal(day.queue[0].left,30)
+console.log('Toolkit scheduling, calculators and caption formats passed')
+import {route,topic,repositories} from '../src/utils/discover.ts'
+assert.equal(route('find GitHub repos for my project'),2)
+assert.equal(route('hackathons in India'),3)
+assert.equal(topic('find free github repos for computer vision'),'computer vision')
+assert.equal(repositories([{full_name:'a/b',license:{spdx_id:'MIT'}},{full_name:'a/c',license:null}]).length,1)

@@ -37,7 +37,8 @@ type Session = {
  goal:string, left:number, walk:number, deferred:number,
  done:number, total:number, next?:string
 }
-export default function Today({go,choose,session,start}:{
+export default function Today({go,choose,session,start,toolkit}:{
+ toolkit:()=>void,
  start:StartStudy,
  go:(page:Page)=>void, choose:(minutes:number)=>void, session:Session|null
 }){
@@ -86,6 +87,7 @@ export default function Today({go,choose,session,start}:{
    </div>
   </>}
  </section>
+ <button className="toolLink" onClick={toolkit}>Lecture notes, focus & student tools <ArrowUpRight size={18}/></button>
  <section className="moodbox">
   <h2>{selected===today?'How are you feeling today?':'How did you feel on '+selected+'?'}</h2>
   <div className="faces">{faces.map((Face,i)=><button key={i} aria-pressed={entry?.mood===i} onClick={()=>save({...log,[selected]:{mood:i,note:entry?.note||''}})}>

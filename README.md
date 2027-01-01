@@ -105,3 +105,18 @@ The new models share one grouped holdout. Rows with identical six-field profiles
 The two-account test in preview verified that each session showed only its own rating. Both fictional ratings and accounts were removed. This checks the tested paths only. A production privacy review and a retention policy are still needed before inviting students to share real health information.
 
 The npm production audit flags [GHSA-q747-mqgr-4gh7](https://github.com/advisories/GHSA-q747-mqgr-4gh7) via the Amplify authentication client. Bloom enables email and password only. Do not add phone authentication without reviewing the upstream fix. No clinical claims or automated intervention are supported.
+
+## Toolkit
+
+Open **Toolkit → Lectures**. Paste a YouTube watch, share, Shorts or live link. On wide screens you can take notes alongside the player or switch to theater view. Leaving Lectures unloads the player. Playback depends on YouTube, connectivity, video restrictions and the owner's embed settings.
+
+To create highlights, paste your own text or [show a transcript on YouTube](https://support.google.com/youtube/answer/15930243) and copy permitted text. Loading a TXT, WebVTT or SRT file starts extraction automatically. Bloom selects excerpts locally by vocabulary overlap and position. Check the wording, edit and export. Keyword prompts work best with English text. Bloom does not fetch or transcribe the audio. [YouTube caption downloads](https://developers.google.com/youtube/v3/docs/captions/download) require editing permissions. Use material you may reuse.
+
+- **Replan** fits remaining work around scheduled events, walking buffers and deadlines. It does not update the original schedule.
+- **Focus** keeps a countdown, distraction list and restart note.
+- **Grades** models weighted scores and attendance with equal class weights. Verify institutional rules.
+- **Money** divides a spending balance after commitments and reserves.
+- **Ask for help** prepares private drafts for campus and career situations.
+- **Discover** routes keyword requests to course links, B.Tech examples, public GitHub repository search, competitions, careers, funding or research. GitHub search sends the topic and filters when submitted and may hit [API limits](https://docs.github.com/en/rest/search/search). Review licensing and academic integrity rules before reuse. Event listings are a curated January 2027 selection from [MLH](https://www.mlh.com/seasons/2027/events). Check current deadlines with organizers. A reminder is a planner task, not registration.
+
+Toolkit drafts clear on refresh. Only cards added to the deck and tasks added to Today are included when you explicitly save a study backup.
