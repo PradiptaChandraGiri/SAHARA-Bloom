@@ -10,7 +10,18 @@ A university student can use Bloom to plan a short study session between classes
 
 Choose **Study**, set a time budget, choose an energy level and select **Write**. Mark a step complete and download the remaining checklist. In **Journal**, download the fictional CSV and import it under **Import daily totals**. Open the weekly report and review the example.
 
-Guest entries stay in memory. Signed-in students can explicitly save a 1–10 self-rating to AWS. Delete saved rows separately and sign out on shared devices. Refreshing or choosing **Clear session** clears the journal and the plan. Downloads remain on the device. Use fictional records on shared computers. The app does not diagnose conditions, monitor emergencies or sync wearable accounts.
+Guest entries stay in memory. Signed-in students can explicitly save a 1–10 self-rating or a study backup to AWS. Study backups include classes, exams, assignments and recall cards. Keep health information out of study fields. Delete saved rows separately and sign out on shared devices. Refreshing or choosing **Clear session** clears the journal and the plan. Downloads remain on the device. Use fictional records on shared computers. The app does not diagnose conditions, monitor emergencies or sync wearable accounts.
+
+## Student tools
+
+- On Today, add a dated exam. Review dates are suggestions at 14, 7, 3 and 1 days before the exam. Walking time reduces available study time. Pin an assignment to prioritize it.
+- In Study, practise recall and choose a next review. These intervals are defaults. See the [learning techniques review](https://pubmed.ncbi.nlm.nih.gov/26173288/).
+- Download study data before leaving, or use Journal → Private history to save and restore a backup. Restoring replaces the study list and deck. Neither method saves attempts or active progress. Delete cloud backups separately.
+- Study reminders export an ICS alarm for a calendar app. WhatsApp opens a draft that you send yourself.
+- Support includes an in-person counselor worksheet. It never gives another account access. End and clear the meeting before leaving.
+- The sleep reflection uses the latest recorded week, excluding missing days. Its two-hour range prompt is a design choice. See [CDC sleep habits](https://www.cdc.gov/sleep/about/index.html).
+
+Keep SQL migration line endings as checked out by Git. AWS verifies each applied file byte for byte.
 
 ## Run locally
 
@@ -51,7 +62,7 @@ For offline reproduction use Python with scikit-learn==1.8.0, numpy, pandas and 
     python tools/export_model.py ../SAHARA-main/sahara_backend/models
     node tools/scenarios.mjs
 
-The browser reads precomputed examples. No score is saved to cloud history. The optional history panel uses the Amplify Gen 3 backend URL and publishable key injected at build time. Without those variables the guest experience remains available. The migration limits reads and deletes to the owner and accepts only a rating on insert. Use synthetic data during testing. The preview privacy test creates and removes temporary accounts and must only be run with permission.
+The browser reads precomputed examples. No score is saved to cloud history. The optional history panel uses the Amplify Gen 3 backend URL and publishable key injected at build time. Without those variables the guest experience remains available. The migrations restrict reads and deletes to each owner. The check-in table accepts a rating and the academic table accepts a snapshot up to 750,000 bytes. Use synthetic data during testing. The preview privacy test creates and removes temporary accounts and must only be run with permission.
 
 ## Offline research tools
 
@@ -66,7 +77,7 @@ Use dropout instead of anxiety to create the second template. Supply all columns
     python tools/health_import.py ../export.xml ../days.csv --source Watch
     python tools/health_import.py ../daily.json ../days.csv
 
-Use separate new output paths. Use your actual Apple sourceName. Steps use start date, asleep intervals use end date. Only dates with both fields are included. Check totals against the phone, especially across midnight. Android expects a prepared JSON array like [{"date":"2026-01-01","steps":100,"sleepMinutes":450}]. This is a custom interchange format. Import days.csv under Journal. No native permissions, background collection or automatic sync are implemented.
+Use separate new output paths. Use your actual Apple sourceName. Steps use start date, asleep intervals use end date. Only dates with both fields are included. Check totals against the phone, especially across midnight. Android expects a prepared JSON array like [{"date":"2026-01-01","steps":100,"sleepMinutes":450}]. This is a custom interchange format. Import days.csv under Journal. On supported browsers, Refresh from a local CSV reads a selected file while the tab is visible. Each changed, valid export replaces the local journal. Native health permissions and background phone sync are unavailable.
 
 Session history contains scenarios, not a longitudinal clinical record. Clear profile removes the history. The counselor summary is a shared-screen view. WhatsApp opens a generic draft. No third party gets an automatic message. Production multi-user features require consent, authenticated access, per-user isolation, revocation, retention rules and integration tests.
 

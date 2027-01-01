@@ -1,0 +1,26 @@
+.agenda {
+  margin: 18px 0; padding: clamp(16px,3vw,26px); background:var(--color-surface);
+  border:1px solid var(--color-border); border-radius:20px; overflow-wrap:anywhere;
+}
+.agenda .actions {display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.agenda form,.agenda .suggestion {margin-top:14px; padding:14px; border-radius:14px; background:#f8f6ef; color:#163f36}
+.agenda :is(form,.suggestion) p {color:#274f46}
+.agenda label {display:grid; gap:4px; margin:8px 0; font-weight:600}
+.agenda :is(input,select) {font:inherit; padding:8px; min-width:0; width:100%; min-height:44px; border:1px solid #78988d; border-radius:8px; color:#163f36; background:white}
+.today .agenda button {border:1px solid #78988d; border-radius:12px; padding:8px 12px; font-weight:600; font-size:14px; overflow-wrap:anywhere; max-width:100%}
+.today .agenda :is(button[aria-pressed=true],button[type=submit],.suggestion button,button:hover) {background:#075d57; color:white}
+.agenda .suggestion button {margin-top:8px}
+.agenda ul {list-style:none; margin:0; padding:0}
+.agenda li {margin-top:14px; padding-top:12px; border-top:1px solid var(--color-border)}
+.agenda p {font-size:14px}
+.recall textarea {box-sizing:border-box; width:100%; padding:10px; border:1px solid #78988d; border-radius:8px; font:inherit; color:#163f36; background:white}
+.recall .reference {background:white; padding:12px; margin:10px 0; white-space:pre-wrap; border-left:4px solid #075d57}
+.recall details {margin-top:14px}
+.today .recall a {text-decoration:underline}
+.recall input[type=file] {box-sizing:border-box; max-width:100%}
+.recall button:disabled {opacity:.6}
+.agenda details {margin-top:14px}
+.today .agenda a {text-decoration:underline; display:inline-flex; align-items:center}
+.today .dailyTip {background:#fff1d9; color:#163f36; padding:12px; border-radius:12px; margin:12px 0}
+.agenda label {grid-template-columns:minmax(0,1fr)}
+.agenda :is(input,select) {box-sizing:border-box}

@@ -1,5 +1,6 @@
+import Agenda, {type StartStudy} from './Agenda'
 import {useState,useEffect} from 'react'
-import {Frown,Meh,Smile,SmilePlus,Annoyed,ArrowUpRight,Wind,CalendarDays,HeartPulse,MessageCircle,ClipboardList} from 'lucide-react'
+import {Frown,Meh,Smile,SmilePlus,Annoyed,ArrowUpRight,Wind,CalendarDays,HeartPulse,MessageCircle} from 'lucide-react'
 import {localDay} from '../utils/journal'
 type Page='health'|'support'|'checkin'
 import './today.css'
@@ -32,7 +33,14 @@ function Pause(){
  </section>
 }
 
-export default function Today({go}:{go:(page:Page)=>void}){
+type Session = {
+ goal:string, left:number, walk:number, deferred:number,
+ done:number, total:number, next?:string
+}
+export default function Today({go,choose,session,start}:{
+ start:StartStudy,
+ go:(page:Page)=>void, choose:(minutes:number)=>void, session:Session|null
+}){
  const [now,setNow]=useState(()=>new Date())
  const today=localDay(now)
  const [log,save]=useState<Log>({})
@@ -56,12 +64,39 @@ export default function Today({go}:{go:(page:Page)=>void}){
   </svg>
   <div><small>{now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</small>
   <h1>Good {hour<12?'morning':hour<17?'afternoon':'evening'}.</h1>
-  <p>Take a moment for yourself.</p></div>
+</div>
  </header>
+ <section className="studyStrip" aria-label="Study session">
+  {session ? <>
+   <div>
+    <small>{session.done} of {session.total} steps complete</small>
+    <h2>{session.goal}</h2>
+    <p>{session.next ? session.next+' next · '+session.left+' min left' :
+      session.deferred || !session.total ? 'Leave a note for next time.' : 'All steps finished.'}
+     {session.walk>0 && ' Walk · '+session.walk+' min'}
+     {session.deferred>0 && ' Later · '+session.deferred+' min'}
+    </p>
+   </div>
+   <button onClick={()=>go('checkin')}>{session.next?'Resume study':'Review plan'} <ArrowUpRight/></button>
+  </> : <>
+   <div><h2>Time before your next class?</h2>
+    <p>Pick a gap, then set aside time for the walk.</p></div>
+   <div className="gapChoices">{[10,25,45].map(m=>
+    <button key={m} onClick={()=>choose(m)}>{m} min</button>)}
+   </div>
+  </>}
+ </section>
  <section className="moodbox">
   <h2>{selected===today?'How are you feeling today?':'How did you feel on '+selected+'?'}</h2>
   <div className="faces">{faces.map((Face,i)=><button key={i} aria-pressed={entry?.mood===i} onClick={()=>save({...log,[selected]:{mood:i,note:entry?.note||''}})}>
    <span style={{background:colors[i]}}><Face size={29} strokeWidth={1.6}/></span>{moods[i]}</button>)}</div>
+  {selected===today && entry && <p role="status" className="dailyTip">{[
+    'You chose Rough. If it helps, use Find support below to reach someone you trust.',
+    'You chose Low. Try One quiet minute below before deciding what can wait.',
+    'You chose Okay. Pick one manageable task for the next ten minutes.',
+    'You chose Good. What helped today? Jot it down so you can try it again.',
+    'You chose Great. Keep a little space for a break when planning your day.'
+  ][entry.mood]}</p>}
   {entry&&<div className="memo">
     <label>What was on your mind? <small>Optional</small>
     <textarea key={selected} rows={2} maxLength={500} value={entry.note} placeholder="A lab deadline, lunch with friends…" onChange={e=>save({...log,[selected]:{...entry,note:e.target.value}})}/></label>
@@ -80,8 +115,9 @@ export default function Today({go}:{go:(page:Page)=>void}){
     {confirm?<><button onClick={()=>{save({});ask(false)}}>Delete all entries</button><button onClick={()=>ask(false)}>Cancel</button></>:<button onClick={()=>ask(true)}>Clear mood journal</button>}
   </details>
  </section>
+ <Agenda now={now} start={start}/>
  <div className="quick">
-  <button onClick={()=>go('checkin')}><ClipboardList/>Plan a study break<ArrowUpRight/></button>
+  <button onClick={()=>go('checkin')}><CalendarDays/>{session?"View study plan":"Plan a study break"}<ArrowUpRight/></button>
   <button onClick={()=>go('health')}><HeartPulse/>Sleep & steps<ArrowUpRight/></button>
   <button onClick={()=>go('support')}><MessageCircle/>Find support<ArrowUpRight/></button>
  </div>

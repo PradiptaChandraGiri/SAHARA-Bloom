@@ -63,3 +63,22 @@
 .today .health-panel div{overflow-wrap:anywhere}
 }
 @media(max-width:480px){.today .pause{padding-right:62px;flex-wrap:wrap}.today .pause div{min-width:120px}.today .quick button{padding-right:64px}.today .support-list>*{padding-right:36px}.today .health-panel{padding:14px}}
+
+.today .studyStrip {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:16px; padding:clamp(16px,3vw,30px); background:#163f36; color:#fffaf0;
+}
+.studyStrip div { min-width:0; overflow-wrap:anywhere }
+.studyStrip h2 { margin-bottom:5px }
+.today .studyStrip :is(p,small) { color:#d3e9da; font-size:14px }
+.gapChoices { display:flex; flex-wrap:wrap; gap:7px }
+.today .studyStrip button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border-radius:12px; padding:10px 13px; background:#fff1d9; color:#163f36; font-weight:650;
+}
+.today .studyStrip button:is(:hover,:focus-visible) { background:#ffd090; outline-color:white }
+.studyGoal { display:grid; gap:6px; margin:16px 0; font-weight:600 }
+.studyGoal input { min-width:0; width:100%; border:1px solid var(--color-border); border-radius:12px; padding:12px; background:var(--color-surface); color:inherit; font:inherit }
+@media(max-width:480px) {
+  .today .studyStrip button { font-size:14px; padding:9px }
+}

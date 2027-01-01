@@ -1,4 +1,5 @@
-import { addDay, localDay, compareWeek } from "../utils/journal"
+import HealthLink from './HealthLink'
+import { addDay, localDay, compareWeek, insight, parseTotals } from "../utils/journal"
 
 import WeeklyReport from "./WeeklyReport"
 
@@ -20,6 +21,7 @@ export default function HealthJournal(){
 
   const [busy, setBusy] = useState(false)
 
+  const [linked,watch]=useState(false)
   const comparison = compareWeek(rows)
 
   const week = rows.filter(
@@ -33,6 +35,11 @@ export default function HealthJournal(){
       </header>
       <h2>Sleep & movement</h2>
       <WorkoutImport />
+      <HealthLink apply={setRows} locked={busy} watching={watch}/>
+      {week.length>0 && <aside className="agenda"><h3>Your routine · week ending {week[0].date}</h3>
+        <p>{insight(week)}</p>
+        <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noreferrer">Sleep habits · CDC ↗</a>
+      </aside>}
       <details>
         <summary>Add a daily entry</summary>
         <form
@@ -85,7 +92,7 @@ export default function HealthJournal(){
               required
             />
           </label>
-          <button disabled={busy}>Add day</button>
+          <button disabled={busy || linked}>Add day</button>
         </form>
       </details>
       <p role="alert">{error}</p>
@@ -96,7 +103,7 @@ export default function HealthJournal(){
             <div key={row.date}>
               {row.date} · {row.sleep} h · {row.steps} steps
               <button
-                disabled={busy}
+                disabled={busy || linked}
                 aria-label={"Remove " + row.date}
                 onClick={() => {
                   setRows(rows.filter((r) => r.date !== row.date))
@@ -168,7 +175,7 @@ export default function HealthJournal(){
             routine? Missing days are excluded from averages.
           </p>
           <button
-            disabled={busy}
+            disabled={busy || linked}
             onClick={() => {
               setRows([])
               setError("")
@@ -189,7 +196,7 @@ export default function HealthJournal(){
           Copy daily totals from Apple Health or a Health Connect compatible app
           into the CSV below. Replace the sample row. Use one source per day to
           avoid double counting. Importing replaces the current records. CSV
-          imports do not refresh automatically.
+          imports here are one-time snapshots.
         </p>
         <a
           download="daily.csv"
@@ -199,7 +206,7 @@ export default function HealthJournal(){
         </a>
         <input
           aria-label="Import CSV"
-          disabled={busy}
+          disabled={busy || linked}
           type="file"
           accept=".csv"
           onChange={async (e) => {
@@ -216,61 +223,7 @@ export default function HealthJournal(){
             try {
               if (file.size > 65536) throw Error("Choose a file under 64 KB.")
 
-              const [header, ...lines] = (await file.text())
-
-                .trim()
-
-                .split(/\r?\n/)
-
-              if (
-                header !== "date,steps,sleep_hours" ||
-                !lines.length ||
-                lines.length > 366
-              )
-                throw Error("Use the sample header with 1–366 days.")
-
-              const seen = new Set<string>()
-
-              const now = new Date()
-
-              setRows(
-                lines
-
-                  .map((line, i) => {
-                    const [date, count, hours, ...extra] = line.split(",")
-
-                    const time = Date.parse(date + "T00:00:00Z")
-
-                    if (
-                      !Number.isFinite(time) ||
-                      new Date(time).toISOString().slice(0, 10) !== date ||
-                      time >
-                        Date.UTC(
-                          now.getFullYear(),
-
-                          now.getMonth(),
-
-                          now.getDate(),
-                        ) ||
-                      seen.has(date) ||
-                      extra.length ||
-                      !/^\d{1,6}$/.test(count) ||
-                      !/^\d{1,2}(\.\d+)?$/.test(hours) ||
-                      Number(hours) > 24
-                    )
-                      throw Error(
-                        "Check row " +
-                          (i + 2) +
-                          " for a duplicate or future date, whole steps and 0–24 sleep hours.",
-                      )
-
-                    seen.add(date)
-
-                    return { date, steps: Number(count), sleep: Number(hours) }
-                  })
-
-                  .sort((a, b) => b.date.localeCompare(a.date)),
-              )
+              setRows(parseTotals(await file.text()))
             } catch (err) {
               setError((err as Error).message)
             } finally {

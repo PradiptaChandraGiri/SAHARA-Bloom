@@ -60,3 +60,27 @@ export function compareWeek(rows: Daily[]) {
       }
     : null
 }
+
+export function parseTotals(raw:string,today=localDay()){
+  const [header,...lines]=raw.trim().split(/\r?\n/)
+  if(header!=='date,steps,sleep_hours' || !lines.length || lines.length>366)throw Error('Use the sample header with 1–366 days.')
+  let result: Daily[]=[]
+  for(const line of lines){
+    const fields=line.split(',')
+    if(fields.length!==3)throw Error('Expected three columns per day.')
+    try{result=addDay(result,fields[0],fields[1],fields[2],today)}
+    catch(e){throw Error('Check row '+(result.length+2)+'. '+(e as Error).message)}
+  }
+  return result
+}
+
+export function insight(week:Daily[]){
+  if(week.length<3)return 'Record at least three days to see a pattern. Missing days are excluded.'
+  const sorted=week.map(row=>row.sleep).sort((a,b)=>a-b)
+  const median=(sorted[Math.floor(sorted.length/2)]+sorted[Math.floor((sorted.length-1)/2)])/2
+  const spread=sorted[sorted.length-1]-sorted[0]
+  const zero=week.filter(row=>!row.steps).length
+  return 'Median sleep was '+Number(median.toFixed(2))+' hours. The shortest and longest nights differed by '+Number(spread.toFixed(2))+' hours. '+
+    (zero?'Check '+zero+' zero-step '+(zero===1?'entry':'entries')+' for missing device data. ':'')+
+    (spread>=2?'Check for partial nights. If these are complete, try keeping a similar wake-up time around class days.':'Which routine from your most restful day could you repeat?')
+}

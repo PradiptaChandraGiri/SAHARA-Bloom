@@ -25,3 +25,9 @@ html,body,#root{height:auto!important;overflow:visible!important;background:#f7f
 .student .mast strong svg{color:#357354;margin-right:3px}
 @media(max-width:380px){.student .mast button{font-size:14px;padding:5px}.student .mast strong{font-size:14px}}
 details.plan, details.plan * {min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box;white-space:normal} details.plan textarea {display:block;width:100%} details.plan button {padding:10px;border:1px solid currentColor;border-radius:12px}
+
+.planner select { margin-inline-start: 10px; padding: 10px; font: inherit; border-radius: 10px; color: #163f36; background: #fff; }
+.plan .recovery { background: #f8f6ef; color: #163f36; padding: 12px; border-radius: 16px; }
+.plan .recovery p { color: inherit; }
+.plan .recovery p:empty { display: none; }
+.plan .recovery button:disabled { opacity: .55; cursor: default; }

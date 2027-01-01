@@ -25,3 +25,25 @@ export function plan(minutes:number,level:number,job:number){
   result.push({label:'Leave a bookmark',minutes:2,detail:'Write the next small step so you know where to start tomorrow.'})
   return result
 }
+
+type Steps = ReturnType<typeof plan>
+export function focusMinutes(steps: Steps) {
+  return steps.reduce((sum, step) => sum + (jobs.includes(step.label) ? step.minutes : 0), 0)
+}
+
+export function shorten(steps: Steps, done: number, level: number, task: number) {
+  const kept = steps.slice(0, done)
+  const pending = steps.slice(done)
+  const budget = pending.reduce((sum, s) => sum + s.minutes, 0) - 5
+  if (budget < 5) return kept
+  if (!done) return plan(budget, level, task)
+  // Keep completed work and the final bookmark. Never end on a spare pause.
+  let room = budget - 2
+  for (const step of pending.slice(0, -1)) {
+    if (room <= 0 || (step.label === 'Pause' && room <= step.minutes)) break
+    const minutes = Math.min(room, step.minutes)
+    kept.push({ ...step, minutes })
+    room -= minutes
+  }
+  return [...kept, pending[pending.length - 1]]
+}
