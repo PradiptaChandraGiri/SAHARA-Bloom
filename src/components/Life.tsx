@@ -153,8 +153,9 @@ const features=[
   ['Lectures',NotebookPen],['Replan',Route],['Focus',Clock3],
   ['Grades',GraduationCap],['Money',Wallet],['Ask for help',MessagesSquare],['Discover',Compass]
 ] as const
-export default function Life({go,visible}:{go:(page:number)=>void,visible:boolean}){
+export default function Life({go,visible,request}:{request:{tool:number,query:string},go:(page:number)=>void,visible:boolean}){
   const [tool,select]=useState(0)
+  useEffect(()=>select(request.tool),[request])
   const {version}=useAcademic()
   return <section className="life">
     <header><small>STUDENT TOOLKIT</small><h1>What would help right now?</h1>
@@ -167,7 +168,7 @@ export default function Life({go,visible}:{go:(page:number)=>void,visible:boolea
       <div hidden={tool!==3}><Grades/></div>
       <div hidden={tool!==4}><Budget/></div>
       <div hidden={tool!==5}><Reach/></div>
-      <div hidden={tool!==6}><Discover/></div>
+      <div hidden={tool!==6}><Discover request={request}/></div>
     </div>
   </section>
 }

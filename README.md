@@ -120,3 +120,17 @@ To create highlights, paste your own text or [show a transcript on YouTube](http
 - **Discover** routes keyword requests to course links, B.Tech examples, public GitHub repository search, competitions, careers, funding or research. GitHub search sends the topic and filters when submitted and may hit [API limits](https://docs.github.com/en/rest/search/search). Review licensing and academic integrity rules before reuse. Event listings are a curated January 2027 selection from [MLH](https://www.mlh.com/seasons/2027/events). Check current deadlines with organizers. A reminder is a planner task, not registration.
 
 Toolkit drafts clear on refresh. Only cards added to the deck and tasks added to Today are included when you explicitly save a study backup.
+
+## Ask Bloom and opt-in reminders
+
+Try “What is due?”, “Add lab report in 2 hours”, “Focus timer” or “Find GitHub projects for computer vision”. Review task details before confirming. This English assistant fits a small naive Bayes intent classifier to the original example phrases in src/utils/assistant.ts. Explicit routes handle task drafts and search. It has no privileged access to websites. Discovery uses existing public search tools and curated listings.
+
+General explanations require a browser with an already available LanguageModel. Bloom does not download a model automatically. Check generated answers. Browser speech recognition may send audio to a provider. Read-aloud uses an available local English voice. Speech and the motion sensor stop when the browser tab is hidden. Break reminders restart when the page becomes visible. Device stillness is a rough motion signal, not a measure of a student's activity or health. No background monitoring, GPS history or automatic external messages.
+
+## Source review
+
+Microsoft Defender reported no threats in the five supplied ZIPs and the companion APK. This is not a guarantee. Archive inspection found no path traversal entries, symbolic links or encrypted members. Archive instructions, installers and hooks were not executed.
+
+- AgentScope (Apache 2.0) supplied the PipelineVoiceState type adapted in src/utils/voiceState.ts. See public/agentscope-license.txt. No AgentScope remote runtime is bundled.
+- Apple Design Skill, Freefall, AI Agents for Beginners and ECC were reviewed as references. Their applications, scripts and models were not integrated or used for training.
+- The companion source is in android-companion. The signing key is not in this repository.

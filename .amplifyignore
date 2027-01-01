@@ -9,3 +9,4 @@ tests
 *.joblib
 .cursor
 tools
+android-companion/

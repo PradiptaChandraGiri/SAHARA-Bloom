@@ -87,3 +87,13 @@ assert.equal(route('find GitHub repos for my project'),2)
 assert.equal(route('hackathons in India'),3)
 assert.equal(topic('find free github repos for computer vision'),'computer vision')
 assert.equal(repositories([{full_name:'a/b',license:{spdx_id:'MIT'}},{full_name:'a/c',license:null}]).length,1)
+import {classify,brief,motionMagnitude} from '../src/utils/assistant.ts'
+for(const [q,key] of Object.entries({'What is due?':'agenda','Focus timer':'focus','find github projects':'discover','lecture notes':'lecture','attendance':'grades','show my sleep':'journal','budget':'money','reschedule work':'replan','recall cards':'study','talk to someone':'support','unrelated phrase':'unknown'}))assert.equal(classify(q),key,q)
+assert.match(brief(items,0),/Next up/)
+assert.equal(motionMagnitude(0,0,9.8),9.8)
+assert.equal(motionMagnitude(null,0,0),null)
+
+import {taskDraft} from '../src/utils/assistant.ts'
+assert.deepEqual(taskDraft('Add lab report in 2 hours',0),{title:'lab report',at:7200000})
+assert.equal(taskDraft('Add a task in 0 hours',0),null)
+assert.equal(taskDraft('send message',0),null)

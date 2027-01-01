@@ -197,6 +197,14 @@ try {
    await p.waitForSelector('.faces')
  }
  if(!demo){
+   await click('Today')
+   await p.getByLabel('Ask Bloom',{exact:true}).fill('Add lab notes in 10 minutes')
+   await click('Ask')
+   await click('Confirm task')
+   await click('Smart reminders · Off')
+   await click('15-minute alerts · Off')
+   await p.getByText(/lab notes starts or is due/).waitFor()
+   await click('Turn all off')
    await click('Toolkit')
    const life=p.locator('.life')
    await scene()

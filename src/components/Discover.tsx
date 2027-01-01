@@ -48,7 +48,7 @@ function Github({initial}:{initial:string}){
   </>
 }
 
-export default function Discover(){
+export default function Discover({request}:{request:{query:string}}){
   const [text,type]=useState('')
   const [q,apply]=useState('')
   const [tab,pick]=useState(0)
@@ -57,6 +57,10 @@ export default function Discover(){
   const [scope,scale]=useState('Weekend')
   const [feedback,say]=useState('')
   const {items,setItems}=useAcademic()
+  useEffect(()=>{
+    if(!request.query)return
+    type(request.query);apply(topic(request.query));pick(route(request.query));where('');choose('All')
+  },[request])
   const key=encodeURIComponent(q)
   const search=(site:string)=>'https://www.google.com/search?q='+encodeURIComponent('site:'+site+' '+q)
   const links:Record<number,string[][]>={
