@@ -121,7 +121,7 @@ function SaharaBloom(){
      <p>If you need urgent help, contact your local emergency services. This page is not monitored.</p>
      <section className="plan"><h2>In India</h2><a href="tel:14416">Call Tele-MANAS · 14416</a><p>Talk with a mental health professional. Outside India, use your local support service.</p></section>
      <section className="plan"><h2>On campus</h2><p>Ask student services how to arrange a confidential appointment. You could start with these words.</p><blockquote>“I’ve had a difficult week and I’d like to talk to someone. When could we meet?”</blockquote></section><Meeting/></div>
-    <footer>SAHARA Bloom · Heal. Grow. Thrive. · No account needed. Unsaved entries clear on refresh. Cloud backups and ratings persist until deleted. Downloads stay on your device. This tool does not provide medical advice.</footer>
+    <footer>SAHARA Bloom · Heal. Grow. Thrive. · No account needed. Unsaved entries clear on refresh. Saved memories, backups and ratings persist until deleted. Downloads stay on your device. This tool does not provide medical advice.</footer>
   </main>
   </AcademicProvider>
  </div>

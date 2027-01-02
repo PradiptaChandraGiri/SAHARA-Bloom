@@ -1,6 +1,7 @@
+import {readMemory} from '../utils/cloud'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,Mic,Volume2,AudioLines,Download} from 'lucide-react'
-import {brief,classify,labels,tools,taskDraft} from '../utils/assistant'
+import {greeting,brief,classify,labels,tools,taskDraft} from '../utils/assistant'
 import type {PipelineVoiceState} from '../utils/voiceState'
 import {useAcademic} from './AcademicData'
 import Nudges from './Nudges'
@@ -11,10 +12,8 @@ type Recognition={
   onresult:(event:{results:{transcript:string}[][]})=>void,
   onend:()=>void,onerror:()=>void
 }
-type LocalModel={prompt:(query:string)=>Promise<string>,destroy:()=>void}
 type Browser=Window & {
   SpeechRecognition?:new()=>Recognition,webkitSpeechRecognition?:new()=>Recognition,
-  LanguageModel?:{availability:()=>Promise<string>,create:()=>Promise<LocalModel>}
 }
 export type Navigation={tool:number,query:string}
 export default function Assistant({active,go,launch}:{active:boolean,go:(i:number)=>void,launch:(n:Navigation)=>void}){
@@ -26,16 +25,39 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
   const [phase,phaseTo]=useState<PipelineVoiceState>('idle')
   const [status,report]=useState('')
   const speech=useRef<Recognition|null>(null)
-  const model=useRef<LocalModel|null>(null)
   const current=useRef(0)
   const api=window as Browser
+  const endpoint:string = ''
+  const pending=useRef<AbortController|null>(null)
+  async function cloudAsk(){
+    const question=query.trim()
+    if(!endpoint||!question||!confirm('Send only this question to Cloudflare Workers AI? Your study note and history stay private. Avoid sensitive details.\n\n'+question))return
+    stop()
+    const id=current.current
+    const controller=new AbortController()
+    pending.current=controller
+    const timer=setTimeout(()=>controller.abort(),30000)
+    phaseTo('thinking');say('');report('Asking Cloudflare…');prepare(null);setAction('unknown')
+    try{
+      const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:controller.signal})
+      if(!res.ok)throw Error()
+      const {answer}=await res.json()
+      if(id===current.current)say('AI answer · Check important details. '+answer)
+    }catch{
+      if(id===current.current)say('Cloud AI is unavailable or at its limit. Please try later.')
+    }finally{
+      clearTimeout(timer)
+      if(id===current.current){pending.current=null;phaseTo('idle');report('')}
+    }
+  }
   function stop(){
+    pending.current?.abort()
+    pending.current=null
     current.current++
     const mic=speech.current
     speech.current=null
     mic?.abort()
-    model.current?.destroy()
-    model.current=null
     window.speechSynthesis?.cancel()
     phaseTo('idle')
   }
@@ -45,6 +67,11 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
     document.addEventListener('visibilitychange',hide)
     return ()=>{stop();document.removeEventListener('visibilitychange',hide)}
   },[active])
+  useEffect(()=>{
+    const clear=()=>{stop();say('');report('');prepare(null);type('');setAction('unknown')}
+    window.addEventListener('bloom-memory-change',clear)
+    return ()=>window.removeEventListener('bloom-memory-change',clear)
+  },[])
   function dictate(){
     stop()
     prepare(null)
@@ -65,9 +92,9 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
       mic.start()
     }catch{stop();report('Voice could not start. Try typing instead.')}
   }
-  async function ask(text:string,explain=false){
+  async function ask(text:string){
     stop();report('');type(text);say('')
-    const task=explain?null:taskDraft(text,Date.now())
+    const task=taskDraft(text,Date.now())
     prepare(task)
     if(task){
       setAction('unknown')
@@ -75,24 +102,26 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
       return
     }
     const id=current.current
-    const key=explain?'unknown':classify(text)
+    setAction('unknown')
+    const hello=greeting(text)
+    if(hello)return say(hello)
+    if(/^(what do you remember|show (my )?(study )?memory|my goals)[?.!]*$/i.test(text)){
+      phaseTo('thinking')
+      try{
+        const memory=await readMemory()
+        if(id!==current.current)return
+        if(memory?.note)return say('Your saved study memory · '+memory.note)
+        setAction('journal')
+        return say('Open Journal → Private history, sign in and choose Manage memory to save a study goal.')
+      }catch{if(id===current.current)say('I could not load your memory. Check your connection and sign in again.')}
+      finally{if(id===current.current)phaseTo('idle')}
+      return
+    }
+    const key=/^(what is |how does |explain |why |describe |write code |who is )/i.test(text)&&!/^what is (due|on my schedule|my next)/i.test(text)?'unknown':classify(text)
     setAction(key)
     if(key==='agenda')return say(brief(items,Date.now()))
     if(key!=='unknown')return say('Try '+labels[key]+'. '+(key==='discover'?'Review your search terms before opening any external service.':'You can open it below.'))
-    const fallback='On-device AI is unavailable here. Try “What is due?”, “Find GitHub projects” or “Open lectures”.'
-    if(!api.LanguageModel)return say(fallback)
-    phaseTo('thinking')
-    try{
-      const available=await api.LanguageModel.availability()
-      if(id!==current.current)return
-      if(available!=='available')return say(fallback)
-      const session=await api.LanguageModel.create()
-      if(id!==current.current){session.destroy();return}
-      model.current=session
-      const reply=await session.prompt('Give a short educational explanation for a university student. Admit uncertainty. Do not claim live access or provide medical or financial advice. Question: '+text)
-      if(id===current.current)say('On-device AI · Check important facts.\n'+reply)
-    }catch{if(id===current.current)say(fallback)}
-    finally{if(id===current.current){model.current?.destroy();model.current=null;phaseTo('idle')}}
+    say('I can search your study tools or help with your schedule. Try “Open tutor” or “What is due?”')
   }
   function open(){
     if(action==='unknown')return
@@ -107,6 +136,7 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
         <input id="bloom-query" aria-label="Ask Bloom" value={query} maxLength={500} onChange={e=>{prepare(null);type(e.target.value);say('');setAction('unknown');if(phase!=='idle')stop()}} placeholder="Ask a question…"/>
         {phase==='idle'?<><button type="button" aria-label="Voice input" onClick={dictate}><Mic size={18}/></button><button type="submit">Ask</button></>:<button type="button" onClick={()=>{stop();report('Stopped.')}}>Stop</button>}
       </form>
+      {endpoint&&query.trim()&&phase==='idle'&&<button onClick={cloudAsk}>Ask Cloudflare AI…</button>}
       <div className="suggestions">{['What is due?','Find hackathons','Focus timer'].map(q=><button key={q} onClick={()=>ask(q)}>{q}</button>)}</div>
       <p role="status">{phase==='thinking'?'Thinking…':status}</p>
       {answer&&<div className="response"><p aria-live="polite">{answer}</p>
@@ -130,8 +160,7 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
       {!answer&&<div className="tryTask"><button onClick={()=>ask('Add lab report in 2 hours')}>Try “Add lab report in 2 hours”</button></div>}
       <small className="voicePrivacy">Voice listens once. Your browser may process audio online.</small>
       <details><summary>Voice, AI & Android</summary>
-        <p>English voice input listens once. Your browser may send audio to its speech service. The command classifier runs locally. Only the text you submit for explanation goes to an available on-device model.</p>
-        <button disabled={!query.trim()} onClick={()=>ask(query,true)}>Explain with browser AI</button>
+        <p>English voice input listens once. Your browser may send audio to its speech service. No language model is downloaded. Manage your private study note in the Journal. Ask “What do you remember?” to read it.</p>
         <a download href="/Bloom.apk"><Download size={16}/> Android voice shortcuts · APK</a>
         <p>Android 8 or later. Opens Bloom in a browser. The companion uses your phone’s speech service.</p>
         <a href="/agentscope-license.txt" target="_blank" rel="noreferrer">AgentScope voice state · Apache 2.0</a>

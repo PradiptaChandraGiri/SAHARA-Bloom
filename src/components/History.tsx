@@ -1,9 +1,8 @@
 import {useAcademic} from './AcademicData'
 import {useState,type FormEvent} from 'react'
-import {createClient} from '@aws-amplifygen3/backend-client-js'
+import {db} from '../utils/cloud'
+import Memory from './Memory'
 
-declare const CLOUD_URL:string, CLOUD_KEY:string
-const db = CLOUD_URL && CLOUD_KEY ? createClient(CLOUD_URL,CLOUD_KEY) : null
 type Row = {id:string,rating:number,created_at:string}
 export default function History(){
   const {exportData,load}=useAcademic()
@@ -60,9 +59,10 @@ export default function History(){
         <><p>{user}</p>
           <button onClick={()=>perform(async()=>{
             const result=await client.auth.signOut()
-            list([]);setRows([]);setUser('')
+            list([]);setRows([]);setUser('');window.dispatchEvent(new Event('bloom-memory-change'))
             if(result.error) say('Sign-out failed. Please retry.')
           })}>Sign out</button>
+          <Memory key={user} email={user}/>
           <h3>Study backups</h3>
           <p>Save classes, exams, assignments and cards to this account. Excludes mood notes, attempts and health records. Sign out and clear this tab before switching users.</p>
           <button onClick={()=>perform(async()=>{

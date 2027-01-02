@@ -130,3 +130,6 @@ html body:has(.studio),html body #root:has(.studio){background:#f6f7f2!important
 .studio .dayResult{padding:12px;background:#f5f6ef;border-radius:14px;font-size:14px}
 .studio .agenda .weekStrip button:disabled{cursor:default;opacity:.7}
 @media(max-width:460px){.studio .home .agenda .weekStrip{gap:2px}.studio .weekStrip small{font-size:10px}}
+.memoryPanel {padding:16px;background:#f2f6ed;border-radius:14px;margin:12px 0}
+.studio .plan .memoryPanel label {display:grid;grid-template-columns:minmax(0,1fr)}
+.memoryPanel textarea {width:100%;font-size:16px;color:#173e37;background:white;border:1px solid #92a49b;border-radius:8px;padding:9px}

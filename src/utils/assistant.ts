@@ -54,3 +54,11 @@ export function taskDraft(text:string,now:number){
   const duration=+m[2]*(m[3].toLowerCase().startsWith('day')?1440:m[3].toLowerCase().startsWith('hour')?60:1)
   return {title:m[1].trim(),at:now+duration*60000}
 }
+export function greeting(text:string){
+  const message=text.toLowerCase().trim().replace(/[!.,?]+$/,'').trim()
+  if(/^(hi+|hey+|hello+|namaste|good (morning|afternoon|evening))( (there|bloom))?$/.test(message))
+    return 'Hi! I’m Bloom. What would you like to work on today? I can check deadlines, plan study time or help find opportunities.'
+  if(/^(thank you|thanks|thank you bloom|thanks bloom)$/.test(message))return 'You’re welcome! What would you like to do next?'
+  if(/^(help|what can you do|how can you help)$/.test(message))return 'Try “What is due?”, “Add lab report in 2 hours”, “Find internships” or “What do you remember?”'
+  return ''
+}

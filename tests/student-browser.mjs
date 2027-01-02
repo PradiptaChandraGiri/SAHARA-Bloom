@@ -215,6 +215,9 @@ try {
  }
  if(!demo){
    await click('Today')
+   await p.locator('#bloom-query').fill('hi')
+   await click('Ask')
+   await p.getByText(/Hi! I’m Bloom/).waitFor()
    await p.getByLabel('Ask Bloom',{exact:true}).fill('Add lab notes in 10 minutes')
    await click('Ask')
    await click('Confirm task')
