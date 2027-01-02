@@ -27,7 +27,7 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
   const speech=useRef<Recognition|null>(null)
   const current=useRef(0)
   const api=window as Browser
-  const endpoint:string = ''
+  const endpoint = 'https://bloom-study.sahara-bloom-study.workers.dev/ask'
   const pending=useRef<AbortController|null>(null)
   async function cloudAsk(){
     const question=query.trim()
@@ -121,7 +121,7 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
     setAction(key)
     if(key==='agenda')return say(brief(items,Date.now()))
     if(key!=='unknown')return say('Try '+labels[key]+'. '+(key==='discover'?'Review your search terms before opening any external service.':'You can open it below.'))
-    say('I can search your study tools or help with your schedule. Try “Open tutor” or “What is due?”')
+    say('For an explanation, select Ask Cloudflare AI and review the question before sending. Try “Open tutor” or “What is due?”')
   }
   function open(){
     if(action==='unknown')return
