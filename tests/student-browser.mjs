@@ -43,6 +43,23 @@ try {
  assert.equal(await p.title(),'SAHARA Bloom')
  assert.match(await p.locator('.mast strong').innerText(),/SAHARA\s*Bloom/)
  await scene()
+ if(!demo){
+   if(width>=1200){
+     await p.getByRole('button',{name:'Collapse sidebar'}).click()
+     await scene()
+     await p.getByRole('button',{name:'Expand sidebar'}).click()
+   }
+   await p.keyboard.press('Control+k')
+   await p.getByLabel('Search tools and schedule').fill('timer')
+   await p.keyboard.press('Enter')
+   await p.getByRole('button',{name:'Start timer'}).waitFor()
+   await click('Today')
+   await p.locator('.weekStrip button').nth(2).click()
+   await click('Add class')
+   assert.match(await p.locator('.agenda [name=at]').inputValue(),/T09:00/)
+   await p.locator('.agenda').getByText('Cancel').click()
+   await p.locator('.weekStrip button').nth(2).click()
+ }
  await click('Good')
  await p.fill('textarea','Finished my lab. Twenty minutes until class.')
  await scene()
@@ -125,7 +142,7 @@ try {
  }
  await scene()
  p.once('dialog',d=>d.accept())
- await click('Clear session')
+ await p.getByRole('button',{name:'Clear session',exact:true}).click()
  await p.waitForSelector('.faces:visible')
  assert.equal(await p.locator('textarea:visible').count(),0)
  if(!demo){
@@ -162,7 +179,7 @@ try {
   await click('Resume study')
   assert.equal(await p.getByPlaceholder('Review two lab questions').inputValue(),'Essay')
   p.once('dialog',d=>d.accept())
-  await click('Clear session')
+  await p.getByRole('button',{name:'Clear session',exact:true}).click()
   assert.equal(await board.locator('li').count(),0)
   await p.locator('.gapChoices button').nth(1).click()
   assert.equal(await p.getByLabel('Minutes available').inputValue(),'25')
@@ -205,6 +222,9 @@ try {
    await click('15-minute alerts · Off')
    await p.getByText(/lab notes starts or is due/).waitFor()
    await click('Turn all off')
+   await p.locator('.alerts').click()
+   await p.getByRole('dialog').getByText('lab notes',{exact:false}).click()
+   await p.locator('.agenda li:focus').waitFor()
    await click('Toolkit')
    const life=p.locator('.life')
    await scene()

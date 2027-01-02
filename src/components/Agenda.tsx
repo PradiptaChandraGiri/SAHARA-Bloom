@@ -1,3 +1,4 @@
+import {localDay} from '../utils/journal'
 import {Files,useAcademic} from './AcademicData'
 import {useState} from 'react'
 import {agenda, conflicts, finish, calendar, revision, type Item} from '../utils/agenda'
@@ -12,6 +13,10 @@ export default function Agenda({now,start}:{now:Date,start:StartStudy}) {
   const {items,setItems}=useAcademic()
   const [mode,setMode] = useState<'Class'|'Assignment'|'Exam'|null>(null)
   const [error,setError] = useState('')
+  const [chosen,pickDay]=useState('')
+  const days=Array.from({length:7},(_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12))
+  const selected=days.some(d=>localDay(d)===chosen)?chosen:''
+  const onDay=(day:string)=>items.filter(i=>!i.done&&localDay(new Date(i.at))===day).sort((a,b)=>a.at-b.at)
   const [walk,setWalk] = useState(5)
 
   const {classes,tasks,next,task,minutes,travel} = agenda(items,+now,walk)
@@ -34,14 +39,31 @@ export default function Agenda({now,start}:{now:Date,start:StartStudy}) {
   function change(item:Item,key:'done'|'pinned') {
     setItems(items.map(i=>i===item?{...i,[key]:!i[key]}:i))
   }
-  return <section className="agenda">
+  return <section className="agenda" id="schedule" tabIndex={-1}>
     <h2>Classes & assignments</h2>
     <p>Local time · This tab only. Refreshing clears your schedule.</p>
+    <div className="weekStrip" role="group" aria-label="Plan the next seven days">
+      {days.map(d=>{
+        const key=localDay(d)
+        const count=onDay(key).length
+        return <button key={key} disabled={!!mode} aria-label={key+' · '+count+' scheduled'} aria-pressed={key===selected}
+          onClick={()=>pickDay(selected===key?'':key)}>
+          <small>{d.toLocaleDateString(undefined,{weekday:'short'})}</small>
+          <b>{d.getDate()}</b>
+          <i className={count?'booked':''}/>
+        </button>
+      })}
+    </div>
+    {selected&&<div className="dayResult" role="status">
+      <strong>{new Date(selected+'T12:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})}</strong>
+      {onDay(selected).map(i=><p key={i.id}>{new Date(i.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})} · {i.title}</p>)}
+      {!onDay(selected).length&&<p>No events yet. Choose an option below to plan this day.</p>}
+    </div>}
     <div className="actions">{(['Class','Assignment','Exam'] as const).map(kind=>
       <button key={kind} aria-pressed={mode===kind} onClick={()=>{setMode(kind);setError('')}}>Add {kind.toLowerCase()}</button>)}</div>
     {mode && <form key={mode} onSubmit={add}>
       <label>{mode} name<input required name="title" maxLength={80}/></label>
-      <label>{mode!=='Assignment'?'Starts':'Due'}<input required name="at" type="datetime-local"/></label>
+      <label>{mode!=='Assignment'?'Starts':'Due'}<input required name="at" type="datetime-local" defaultValue={selected?selected+'T09:00':''}/></label>
       {mode!=='Assignment' && <label>Length in minutes<input required name="duration" type="number" defaultValue={60} min={1} max={720}/></label>}
       {error && <p role="alert">{error}</p>}
       <div className="actions"><button type="submit">Save {mode.toLowerCase()}</button>
@@ -91,7 +113,7 @@ export default function Agenda({now,start}:{now:Date,start:StartStudy}) {
       <a href="https://wa.me/?text=Could%20we%20check%20in%20about%20studying%20today%3F" target="_blank" rel="noreferrer">Open WhatsApp draft ↗</a>
     </details>
     <Files/>
-    {items.length>0 && <ul>{[...classes,...tasks].map(item=><li key={item.id}>
+    {items.length>0 && <ul>{[...classes,...tasks].map(item=><li key={item.id} id={'item-'+item.id} tabIndex={-1}>
       <strong>{item.title}</strong>
       <p>{item.duration ? (finish(item)<=+now?'Ended':item.exam?'Exam':'Class') : item.done?'Finished':item.at<+now?'Overdue':'Due'} · {stamp(item.at)}
       {item.duration>0 && ' · '+item.duration+' min'}</p>

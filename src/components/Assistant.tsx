@@ -104,7 +104,7 @@ export default function Assistant({active,go,launch}:{active:boolean,go:(i:numbe
     <section hidden={!active} className="copilot" aria-label="Bloom assistant">
       <div className="assistHead"><AudioLines size={22}/><strong>Ask Bloom</strong><small>Student assistant</small></div>
       <form onSubmit={e=>{e.preventDefault();if(query.trim())void ask(query.trim())}}>
-        <input aria-label="Ask Bloom" value={query} maxLength={500} onChange={e=>{prepare(null);type(e.target.value);say('');setAction('unknown');if(phase!=='idle')stop()}} placeholder="Ask about deadlines, lectures or projects"/>
+        <input id="bloom-query" aria-label="Ask Bloom" value={query} maxLength={500} onChange={e=>{prepare(null);type(e.target.value);say('');setAction('unknown');if(phase!=='idle')stop()}} placeholder="Ask a question…"/>
         {phase==='idle'?<><button type="button" aria-label="Voice input" onClick={dictate}><Mic size={18}/></button><button type="submit">Ask</button></>:<button type="button" onClick={()=>{stop();report('Stopped.')}}>Stop</button>}
       </form>
       <div className="suggestions">{['What is due?','Find hackathons','Focus timer'].map(q=><button key={q} onClick={()=>ask(q)}>{q}</button>)}</div>

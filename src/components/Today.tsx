@@ -56,17 +56,9 @@ export default function Today({go,choose,session,start,toolkit}:{
  const hour=now.getHours()
  return <>
  <header className="dawn">
-  <svg viewBox="0 0 320 150" aria-hidden="true">
-   <circle cx="202" cy="80" r="55" fill="#f5bb68"/>
-   <path d="M0 150 Q72 55 190 93 T340 59V150" fill="#94bca7"/>
-   <path d="M0 150 Q83 148 165 111 T325 104V150" fill="#397f72"/>
-   <path d="M108 150 Q248 108 330 130V150" fill="#145956"/>
-   <path d="M92 53q8 -4 15 3q5 -10 15 -9 M123 32q6 -3 11 2q3 -7 10 -7" fill="none" stroke="#295e55" strokeWidth="2.7" strokeLinecap="round"/>
-  </svg>
   <div><small>{now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</small>
   <h1>Good {hour<12?'morning':hour<17?'afternoon':'evening'}.</h1>
 </div>
- </header>
  <section className="studyStrip" aria-label="Study session">
   {session ? <>
    <div>
@@ -80,13 +72,14 @@ export default function Today({go,choose,session,start,toolkit}:{
    </div>
    <button onClick={()=>go('checkin')}>{session.next?'Resume study':'Review plan'} <ArrowUpRight/></button>
   </> : <>
-   <div><h2>Time before your next class?</h2>
-    <p>Pick a gap, then set aside time for the walk.</p></div>
+   <div><h2>How long do you have to study?</h2>
+</div>
    <div className="gapChoices">{[10,25,45].map(m=>
     <button key={m} onClick={()=>choose(m)}>{m} min</button>)}
    </div>
   </>}
  </section>
+ </header>
  <button className="toolLink" onClick={toolkit}>Lecture notes, focus & student tools <ArrowUpRight size={18}/></button>
  <section className="moodbox">
   <h2>{selected===today?'How are you feeling today?':'How did you feel on '+selected+'?'}</h2>

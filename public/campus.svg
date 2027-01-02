@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" fill="none">
+<defs>
+ <linearGradient id="h" x2="0" y2="1"><stop stop-color="#ffe3b1"/><stop offset="1" stop-color="#ffbd79"/></linearGradient>
+ <pattern id="w" width="26" height="26" patternUnits="userSpaceOnUse"><path fill="#39594f" d="M6 21V10a5 5 0 0110 0v11z"/><path stroke="#ffda99" d="M11 6v15M6 13h10"/></pattern>
+ <g id="tree"><path fill="#32705a" d="M0 0C-38 0-7-100 0-100S38 0 0 0"/><path stroke="#18493c" stroke-width="3" d="M0 15v-84M0-14l11-20M0-33l-8-15"/></g>
+ <g id="pine"><path fill="#164f41" d="M0 0C-29 0-4-135 0-135S29 0 0 0"/><path stroke="#123e33" stroke-width="3" d="M0 24v-110"/></g>
+ <g id="bird"><path stroke="#496e61" stroke-width="2" stroke-linecap="round" d="M0 0Q8-3 13 5Q15-3 23-4"/></g>
+</defs>
+<circle cx="363" cy="131" r="105" fill="url(#h)"/>
+<path d="M140 169Q220 90 305 134T494 102Q563 58 640 84V250H140" fill="#b3cbb4"/>
+<path d="M66 214Q180 127 271 169T470 142T640 112V250H80" fill="#77a88c"/>
+<path fill="#ffffed" opacity=".8" d="M175 83q3-11 20-10 14-32 42-6 21-6 29 16zM480 49q6-9 16-7 20-32 44-4 16-3 25 11z"/>
+<use href="#bird" x="277" y="50"/><use href="#bird" x="233" y="32"/><use href="#bird" x="304" y="73"/>
+<path fill="#fae4b9" d="M235 138h312v84H235z"/><path fill="#ba6e48" d="M219 139l28-24h286l30 24z"/>
+<path fill="url(#w)" d="M241 147h296v61H241z"/>
+<path fill="#d99463" d="M353 92h85v119h-85z"/><path fill="#fff0cf" d="M353 92h65v119h-65z"/>
+<path fill="#286052" d="M346 92q1-28 40-43 35 11 38 43z"/><path fill="#123f38" d="M386 49q28 19 24 43h35q-2-30-59-43"/>
+<path stroke="#17483d" stroke-width="3" d="M386 55V34M346 93h98"/>
+<circle cx="386" cy="119" r="16" fill="#244e41"/><circle cx="386" cy="119" r="13" fill="#ffdfa1"/><path stroke="#295845" stroke-width="2.5" d="M386 109v10l7 4"/>
+<path fill="#ae673f" d="M326 164l59-26 61 26z"/><path fill="#244a40" d="M344 164h83v50h-83z"/><path stroke="#ffe5b4" stroke-width="9" d="M347 164v53m25 0v-53m27 0v53m25 0v-53"/><path stroke="#ffebc3" stroke-width="5" d="M326 164h120m-112 51h104"/>
+<use href="#tree" x="247" y="213"/><use href="#pine" x="210" y="226"/><use href="#tree" x="516" y="213"/><use href="#pine" x="553" y="199"/><use href="#pine" x="589" y="222"/>
+<path fill="#28674f" d="M0 250q132-61 304-38t336-54v92z"/><path fill="#184f3d" d="M0 250q146-16 230-10 184 10 410-55v65z"/>
+<path fill="#f4c882" d="M348 216h70q-50 6 19 12t46 22h-90q49-11-23-17t-22-17"/>
+</svg>

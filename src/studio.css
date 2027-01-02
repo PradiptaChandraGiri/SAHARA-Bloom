@@ -1,0 +1,132 @@
+@font-face{font-family:Jakarta;src:url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:BloomSerif;src:url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+html body:has(.studio),html body #root:has(.studio){background:#f6f7f2!important}
+.studio.student{--rail:226px;--ink:#183f38;--line:#dfe6df;--color-text-primary:#193b36;--color-text-secondary:#53685f;--color-border:#dbe4dd;max-width:none;min-height:100vh;padding-left:var(--rail);font:500 14px/1.55 Jakarta,system-ui;color:var(--ink)}
+.studio .today,.studio .today h3,.studio .today button,.studio .today input,.studio .today select,.studio .today textarea{font-family:Jakarta,system-ui}
+.studio .today :is(h1,h2),.studio .today .assistHead strong,.studio .mast em{font-family:BloomSerif,Georgia,serif;letter-spacing:-.035em;font-weight:480}
+.studio .today h2{font-size:clamp(21px,2vw,26px)}
+.studio button:focus-visible,.studio input:focus-visible,.studio .matches button:focus-visible{outline:3px solid #347e72;outline-offset:1px}
+.studio.student .mast{display:flex;align-items:center;padding:14px clamp(16px,3vw,46px);gap:12px;background:#fff;border-bottom:1px solid var(--line);min-height:76px}
+.studio .mast strong{position:fixed;left:0;top:0;z-index:6;width:var(--rail);height:76px;background:white;border-right:1px solid var(--line);justify-content:center;font:750 12px Jakarta;letter-spacing:.065em;white-space:nowrap}
+.studio .mast strong svg {color:#197666;flex:none}
+.studio .mast em{font-size:23px;font-style:normal}
+.studio.student .mast button{display:flex;align-items:center;justify-content:center;gap:9px;font-size:13px;border-radius:12px;padding:10px;color:#38564e}
+.studio .mast .finder{background:#f3f6f2;min-width:min(40vw,410px);margin-right:auto}
+.studio .mast kbd{margin-left:auto;border:1px solid #dde6dc;background:white;border-radius:6px;padding:2px 7px;font:600 11px Jakarta}
+.studio .alerts {position:relative}
+.studio .alerts b {position:absolute;right:-3px;top:-2px;background:#ffcc86;border-radius:15px;min-width:18px;font-size:11px}
+.studio .mast button:hover {background:#e9f2ed}
+.studio.student nav{position:fixed;inset:76px auto 0 0;width:var(--rail);overflow:auto;margin:0;border-radius:0;box-shadow:none;border:0;border-right:1px solid var(--line);display:flex;justify-content:flex-start;align-items:stretch;flex-direction:column;gap:5px;padding:18px 15px;z-index:5;background:white}
+.studio.student nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:13px;width:100%;padding:12px 14px;font-size:14px;min-height:46px;font-weight:600}
+.studio nav small{display:block;padding:6px 14px 10px;font:750 10px Jakarta;text-transform:uppercase;letter-spacing:.14em;color:#59726a}
+.studio .railExtras {border-top:1px solid var(--line);padding-top:21px;margin:17px 0}
+.studio.student nav .railExtras button{font-size:13px}
+.studio.student nav .askShortcut {margin-top:auto;background:#e6f2e9;color:#154c41}
+.studio.folded{--rail:80px}
+.studio.folded nav :is(small,span),.studio.folded .mast strong span{display:none}
+.studio.folded nav button{justify-content:center}
+.studio .today{margin:auto;max-width:980px;padding:28px clamp(16px,3vw,46px) 60px}
+.studio.expanded .today{max-width:1500px}
+.studio.home .today{max-width:1450px;display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:0 22px;align-items:start}
+.studio.home .dayPage {display:contents}
+.studio.home .dawn{grid-column:1/-1;grid-row:1;padding:32px 4%;margin-bottom:22px;isolation:isolate;border-radius:24px;background:linear-gradient(105deg,#e4eee3 15%,#d1e6d8 75%,#b6d9cc)}
+.studio .dawn:before{content:"";position:absolute;inset:0;z-index:-1;background:url('/campus.svg') right bottom/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent 34%,black 58%)}
+.studio .dawn div{width:auto}
+.studio .dawn>div,.studio .dawn .studyStrip{width:55%}
+.studio .dawn>div small{font-size:12px;font-weight:700;letter-spacing:.06em}
+.studio .dawn h1{font-size:clamp(36px,4.4vw,60px);line-height:1.12;margin:7px 0 18px}
+.studio .dawn .studyStrip{display:block;padding:0;background:none;color:#214c42}
+.studio .dawn .studyStrip :is(h2,p,small){color:#254f46;font:600 14px/1.6 Jakarta;letter-spacing:0}
+.studio .dawn .studyStrip button{padding:9px 18px;margin-top:7px;background:#ffffffdb;color:#12483f;font-size:14px;border-radius:30px}
+.studio .dawn .studyStrip button:first-child,.studio .dawn .studyStrip button:hover{background:#155b4e;color:white}
+.studio.home .today .copilot{grid-column:2;grid-row:2;align-self:stretch;background:radial-gradient(ellipse at 95% 0,#2b7166,transparent 65%),#123f38;padding:24px;border-radius:21px 21px 0 0}
+.studio.home .today .nudges{grid-column:2;grid-row:3;align-self:stretch;margin-bottom:20px}
+.studio.home .today .agenda{grid-column:1;grid-row:2/4;margin:0 0 20px;align-self:stretch}
+.studio.home .today .moodbox{grid-column:1;grid-row:4/7}
+.studio.home .today .toolLink{grid-column:2;grid-row:4;margin:0 0 16px;border-radius:17px;background:#eee9fc;color:#433d68;padding:19px}
+.studio.home .today .quick{grid-column:2;grid-row:5;grid-template-columns:1fr;margin:0 0 16px;gap:8px}
+.studio.home .today .pause{grid-column:2;grid-row:6;margin:0;flex-wrap:wrap}
+.studio.home .today footer{grid-column:1/-1;grid-row:7}
+.studio .today :is(.moodbox,.agenda,.plan,.planner,.quick button,.pause){border-color:var(--line);box-shadow:0 4px 12px #153f3705}
+.studio .today .agenda .actions button{padding:9px 12px;font-size:13px;border-color:#cdddd4}
+.studio .today .agenda>.actions button:first-child {background:#155b4e;color:white}
+.studio .agenda>details{border-top:1px solid var(--line);padding-top:14px}
+.studio summary{cursor:pointer;font-weight:600}
+.studio .today .agenda h2{margin-bottom:8px}
+.studio .today .agenda>p {font-size:13px}
+.studio .today .agenda>.actions {margin:22px 0}
+.studio .today .agenda>details summary{min-height:35px}
+.studio .today .agenda li:focus,.studio .today .agenda:focus{outline:3px solid #d28e39;outline-offset:3px}
+.studio .today .faces span {border-radius:18px}
+.studio .today .faces button:hover span{transform:translateY(-3px)}
+.studio .today .faces span{transition:transform .18s ease}
+.studio .today .quick button{padding:15px 18px}
+.studio .today .voicePrivacy {color:#e4f3ed}
+.studio .today .life header{background:linear-gradient(110deg,#153f37,#23645a)}
+.studio dialog {width:min(92vw,570px);border:0;border-radius:20px;padding:0;margin:auto;color:var(--ink);box-shadow:0 16px 80px #09231f33}
+.studio dialog::backdrop {background:#091f1c75;backdrop-filter:blur(5px)}
+.palette>div:first-child,.matches button{display:flex;align-items:center;gap:12px;padding:10px 16px;width:100%}
+.palette>div:first-child {border-bottom:1px solid #dde5dd}
+.palette input {flex:1;min-width:0;font:500 16px Jakarta;padding:10px 5px}
+.palette svg{flex:none}
+.matches {max-height:55vh;overflow:auto;padding:9px}
+.matches button {text-align:left;border-radius:12px;overflow-wrap:anywhere}
+.matches button:hover,.matches button:focus {background:#eef5ef}
+.matches button svg:last-child{margin-left:auto}
+.matches small{display:block;color:#547067}
+.matches p{padding:15px}
+@media(max-width:1120px){
+ .studio.student{--rail:82px}
+ .studio.student nav :is(small,span),.studio .mast strong span,.studio.student .mast .fold{display:none}
+ .studio.student nav button{justify-content:center}
+}
+@media(max-width:920px){
+ .studio.student{padding-left:0}
+ .studio .mast strong{position:static;border:0;height:auto;width:auto;margin-right:auto}
+ .studio .mast strong span,.studio.folded .mast strong span,.studio.student nav>button span{display:inline}
+ .studio.student nav{inset:auto 0 0;width:100%;flex-direction:row;gap:0;align-items:center;border:0;border-top:1px solid #dee8df;padding:5px 5px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #1644370a}
+ .studio.student nav button{flex:1;min-width:0;width:auto;flex-direction:column;gap:3px;font-size:11px;padding:7px 1px}
+ .studio.student nav .askShortcut,.studio .railExtras,.studio .mast .clear span,.studio .finder span,.studio .finder kbd{display:none}
+ .studio .mast .finder{min-width:0;margin:0}
+ .studio.student .mast {gap:4px;padding:10px 14px;min-height:66px}
+ .studio.student .today {padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+ .studio .today :is(button,a,input,textarea,summary){scroll-margin-bottom:95px}
+ .studio .dawn:before{background-size:65% auto}
+}
+@media(max-width:760px){
+ .studio.home .today{display:flex;flex-direction:column;align-items:stretch}
+ .studio.home .today .dawn{order:-2;padding:22px;margin-bottom:15px}
+ .studio.home .today .toolLink{order:-1}
+ .studio.home .today .agenda{margin:16px 0}
+ .studio.home .today .copilot{padding:18px}
+ .studio .dawn>div,.studio .dawn .studyStrip{width:100%}
+ .studio .dawn:before{background-size:62% auto;mask-image:linear-gradient(90deg,transparent 45%,black 68%);opacity:.54}
+ .studio .dawn .studyStrip button {padding:9px 14px}
+ .studio .today {padding:15px 12px 100px}
+ .studio .dawn .studyStrip div {width:100%}
+ .studio .today .agenda>.actions{flex-wrap:wrap}
+}
+@media(max-width:510px){
+ .studio .dawn:before{background-size:auto 103px;opacity:1;mask-image:none}
+ .studio.home .today .dawn{padding:19px 17px 105px}
+ .studio .dawn h1{font-size:33px;margin-bottom:9px}
+ .studio .dawn .studyStrip button{font-size:13px;font-weight:700;margin-top:3px}
+ .studio .dawn .gapChoices{gap:5px}
+ .studio .mast strong{font-size:10px}
+ .studio .mast em{font-size:19px}
+ .studio.student .mast button{padding:9px}
+ .studio .mast strong svg{width:21px}
+}
+@media(prefers-reduced-motion:reduce){.studio .faces span{transition:none}}
+.studio .weekStrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0}
+.studio .agenda .weekStrip button{display:grid;justify-items:center;align-content:center;gap:2px;padding:6px 0;min-width:0;border-radius:12px;border:0;background:#f4f6f1;color:#23483f}
+.studio .weekStrip small{font-size:11px;color:inherit}
+.studio .weekStrip b{font-size:15px}
+.studio .agenda .weekStrip button:first-child{background:#dceddf}
+.studio .agenda .weekStrip button:is([aria-pressed=true],:hover){background:#155b4e;color:white}
+.studio .weekStrip i{display:block;height:5px;width:5px;border-radius:50%}
+.studio .weekStrip .booked{background:#d98232}
+.studio .dayResult{padding:12px;background:#f5f6ef;border-radius:14px;font-size:14px}
+.studio .agenda .weekStrip button:disabled{cursor:default;opacity:.7}
+@media(max-width:460px){.studio .home .agenda .weekStrip{gap:2px}.studio .weekStrip small{font-size:10px}}

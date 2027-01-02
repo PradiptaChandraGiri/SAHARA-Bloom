@@ -140,3 +140,11 @@ Microsoft Defender reported no threats in the five supplied ZIPs and the compani
 Open Toolkit → Tutor or ask Bloom to open the study tutor. Paste text, import TXT or Markdown up to 300,000 characters, or choose Study these notes in Tutor in the lecture notebook. If highlights exist, Bloom uses those alongside personal lecture notes. Otherwise it uses the transcript and personal notes.
 
 The tutor searches locally by matching words. Line numbers point to the imported text. Enable Try first to write an answer before viewing matches. Local browser AI can explain the passages on supported devices with an available model. Check its answer against your source. Source notes and attempts clear on refresh. Cards you choose to save include the question and excerpt and can be included in a study backup.
+
+## Find tools and events
+
+Press Ctrl+K or Command+K, or use the magnifying glass. Search by tool, keyword or scheduled item, then use the arrow keys and Enter. Escape closes the search. The bell lists upcoming and overdue items, including tasks that need attention within 24 hours. It does not require notification permission.
+
+On Today, select a date in the next seven days to check the schedule and prefill a new entry. Choose the date again to clear the selection. Desktop users can collapse the navigation sidebar. Smaller screens use a bottom navigation bar.
+
+Motion Mini handles page transitions and respects reduced motion. Fraunces and Plus Jakarta Sans are bundled locally. See public/design-licenses.txt.

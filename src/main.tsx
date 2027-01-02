@@ -5,7 +5,7 @@ import {AcademicProvider,useAcademic} from './components/AcademicData'
 import Recall from './components/Recall'
 import {useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Flower2,BookOpen,HeartHandshake,Compass,Sunrise,Activity} from 'lucide-react'
+import NavigationBar from './components/NavigationBar'
 import History from './components/History'
 import Academic from './components/Academic'
 import Anxiety from './components/Anxiety'
@@ -15,7 +15,8 @@ import {plan,jobs,energy,shorten,focusMinutes} from './utils/study'
 import './index.css'
 import './bloom.css'
 
-const tabs=[['Today',Sunrise],['Study',BookOpen],['Journal',Activity],['Support',HeartHandshake],['Toolkit',Compass]] as const
+import './studio.css'
+
 function Planner({page,show}:{page:number,show:(page:number)=>void}){
  const {version}=useAcademic()
  const [started,start]=useState(page===1)
@@ -103,20 +104,26 @@ function SaharaBloom(){
    window.addEventListener('hashchange',shortcut)
    return ()=>window.removeEventListener('hashchange',shortcut)
  },[])
+ const [compact,toggle]=useState(false)
  const [revision,reset]=useState(0)
  useEffect(()=>{window.scrollTo(0,0)},[page])
- return <div className={page===4?'student expanded':page===0?'student home':'student'}>
-  <header className="mast"><strong><Flower2 aria-hidden="true"/> SAHARA <em>Bloom</em></strong><button onClick={()=>{if(window.confirm('Clear this session, including cards, classes, assignments, notes, journal and study plan?')){launch({tool:0,query:''});reset(revision+1);show(0)}}}>Clear session</button></header>
-  <nav aria-label="Student tools">{tabs.map(([title,Icon],i)=><button key={title} aria-current={page===i?'page':undefined} onClick={()=>show(i)}><Icon size={18}/>{title}</button>)}</nav>
-  <main className="today" key={revision}>
-    <AcademicProvider><Assistant active={page===0} go={show} launch={launch}/><Planner page={page} show={show}/>
-    <div hidden={page!==2}><h1>Your journal</h1><p>Enter daily totals or try a <a download="example.csv" href="data:text/csv,date%2Csteps%2Csleep_hours%0A2026-01-02%2C4200%2C7.5%0A2026-01-03%2C3800%2C6%0A2026-01-04%2C5400%2C8%0A2026-01-09%2C5200%2C7.5%0A2026-01-10%2C4100%2C7%0A2026-01-11%2C4800%2C8">fictional example CSV</a> with Import daily totals.</p><Anxiety support={()=>show(3)}/><Academic/><History/><HealthJournal/></div><div hidden={page!==4}><Life request={request} visible={page===4} go={show}/></div></AcademicProvider>
+ return <div className={'student studio '+(page===4?'expanded':page===0?'home':'')+(compact?' folded':'')}>
+  <AcademicProvider key={revision}>
+    <NavigationBar page={page} show={show} launch={launch} compact={compact} toggle={()=>toggle(!compact)} clear={()=>{
+      if(window.confirm('Clear this session, including cards, classes, assignments, notes, journal and study plan?')){
+        launch({tool:0,query:''});reset(revision+1);show(0)
+      }
+    }}/>
+  <main className="today">
+    <Assistant active={page===0} go={show} launch={launch}/><Planner page={page} show={show}/>
+    <div hidden={page!==2}><h1>Your journal</h1><p>Enter daily totals or try a <a download="example.csv" href="data:text/csv,date%2Csteps%2Csleep_hours%0A2026-01-02%2C4200%2C7.5%0A2026-01-03%2C3800%2C6%0A2026-01-04%2C5400%2C8%0A2026-01-09%2C5200%2C7.5%0A2026-01-10%2C4100%2C7%0A2026-01-11%2C4800%2C8">fictional example CSV</a> with Import daily totals.</p><Anxiety support={()=>show(3)}/><Academic/><History/><HealthJournal/></div><div hidden={page!==4}><Life request={request} visible={page===4} go={show}/></div>
     <div hidden={page!==3}><h1>Talk to someone</h1>
      <p>If you need urgent help, contact your local emergency services. This page is not monitored.</p>
      <section className="plan"><h2>In India</h2><a href="tel:14416">Call Tele-MANAS · 14416</a><p>Talk with a mental health professional. Outside India, use your local support service.</p></section>
      <section className="plan"><h2>On campus</h2><p>Ask student services how to arrange a confidential appointment. You could start with these words.</p><blockquote>“I’ve had a difficult week and I’d like to talk to someone. When could we meet?”</blockquote></section><Meeting/></div>
     <footer>SAHARA Bloom · Heal. Grow. Thrive. · No account needed. Unsaved entries clear on refresh. Cloud backups and ratings persist until deleted. Downloads stay on your device. This tool does not provide medical advice.</footer>
   </main>
+  </AcademicProvider>
  </div>
 }
 createRoot(document.getElementById('root')!).render(<SaharaBloom/>)
