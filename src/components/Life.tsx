@@ -1,6 +1,7 @@
+import Tutor from './Tutor'
 import Discover from './Discover'
 import {useEffect,useState} from 'react'
-import {Compass, Clock3, GraduationCap, MessagesSquare, NotebookPen, Wallet, Route} from 'lucide-react'
+import {BookOpen, Compass, Clock3, GraduationCap, MessagesSquare, NotebookPen, Wallet, Route} from 'lucide-react'
 import {useAcademic} from './AcademicData'
 import {rescue,attendance,grade} from '../utils/life'
 import './life.css'
@@ -151,9 +152,11 @@ function Reach(){
 }
 const features=[
   ['Lectures',NotebookPen],['Replan',Route],['Focus',Clock3],
-  ['Grades',GraduationCap],['Money',Wallet],['Ask for help',MessagesSquare],['Discover',Compass]
+  ['Grades',GraduationCap],['Money',Wallet],['Ask for help',MessagesSquare],['Discover',Compass],['Tutor',BookOpen]
 ] as const
 export default function Life({go,visible,request}:{request:{tool:number,query:string},go:(page:number)=>void,visible:boolean}){
+  const [source,edit]=useState('')
+  const [revision,bump]=useState(0)
   const [tool,select]=useState(0)
   useEffect(()=>select(request.tool),[request])
   const {version}=useAcademic()
@@ -162,13 +165,17 @@ export default function Life({go,visible,request}:{request:{tool:number,query:st
       <p>Switch tools without losing your work. Download what you need before refreshing.</p></header>
     <div className="tools">{features.map(([name,Icon],i)=><button key={name} aria-pressed={tool===i} onClick={()=>select(i)}><Icon size={19}/>{name}</button>)}</div>
     <div className="workspace">
-      <div hidden={tool!==0}><Lecture go={go} active={visible&&tool===0}/></div>
+      <div hidden={tool!==0}><Lecture transfer={text=>{
+        if(source&&source!==text&&!confirm('Replace your tutor notes with this lecture?'))return
+        edit(text);bump(n=>n+1);select(7)
+      }} go={go} active={visible&&tool===0}/></div>
       <div hidden={tool!==1}><Rescue go={go} key={version}/></div>
       <div hidden={tool!==2}><Focus/></div>
       <div hidden={tool!==3}><Grades/></div>
       <div hidden={tool!==4}><Budget/></div>
       <div hidden={tool!==5}><Reach/></div>
       <div hidden={tool!==6}><Discover request={request}/></div>
+      <div hidden={tool!==7}><Tutor key={revision} source={source} edit={edit} active={visible&&tool===7} study={()=>go(1)}/></div>
     </div>
   </section>
 }

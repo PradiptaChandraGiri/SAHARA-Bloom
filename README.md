@@ -134,3 +134,9 @@ Microsoft Defender reported no threats in the five supplied ZIPs and the compani
 - AgentScope (Apache 2.0) supplied the PipelineVoiceState type adapted in src/utils/voiceState.ts. See public/agentscope-license.txt. No AgentScope remote runtime is bundled.
 - Apple Design Skill, Freefall, AI Agents for Beginners and ECC were reviewed as references. Their applications, scripts and models were not integrated or used for training.
 - The companion source is in android-companion. The signing key is not in this repository.
+
+## Study tutor
+
+Open Toolkit → Tutor or ask Bloom to open the study tutor. Paste text, import TXT or Markdown up to 300,000 characters, or choose Study these notes in Tutor in the lecture notebook. If highlights exist, Bloom uses those alongside personal lecture notes. Otherwise it uses the transcript and personal notes.
+
+The tutor searches locally by matching words. Line numbers point to the imported text. Enable Try first to write an answer before viewing matches. Local browser AI can explain the passages on supported devices with an available model. Check its answer against your source. Source notes and attempts clear on refresh. Cards you choose to save include the question and excerpt and can be included in a study backup.

@@ -34,12 +34,12 @@
 .life .workspace article {border:1px solid #cddfd5;border-radius:15px;padding:16px;margin:12px 0}
 .life .workspace article h3 {margin-top:5px}
 .today .life .resource {display:block;padding:10px 0;color:#075d57;text-decoration:underline}
-.life .tools button:last-child {grid-column:1/-1}
+.life .tools button:last-child {grid-column:auto}
 .life .cinema {min-width:0}
 .life .cinema a {display:block;margin:12px 0}
 .life .pad {min-width:0}
 @media(min-width:960px){
-  .life .tools {grid-template-columns:repeat(7,1fr)}
+  .life .tools {grid-template-columns:repeat(8,1fr)}
   .life .tools button:last-child {grid-column:auto}
   .life .workspace>div:not(:first-child){max-width:910px;margin:auto}
   .life .split {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:28px;align-items:start}
@@ -52,3 +52,14 @@
 }
 @media(max-width:959px){.life .cinema button {display:none}}
 @media(min-width:701px) and (max-width:810px){.student nav button{padding:7px 4px;gap:4px}}
+.tutorGrid section {min-width:0}
+.tutorGrid textarea {line-height:1.55}
+.tutorGrid .choices {gap:10px}
+.tutorGrid article p {white-space:pre-wrap}
+@media(min-width:900px){
+  .life .workspace>div:last-child {max-width:1160px}
+  .tutorGrid {display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .tutorGrid section:first-child {position:sticky;top:10px}
+  .tutorGrid section:first-child textarea {min-height:35vh}
+}
+@media(min-width:960px) and (max-width:1180px){.life .tools {grid-template-columns:repeat(4,1fr)}}

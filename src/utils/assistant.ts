@@ -2,6 +2,7 @@ import type {Item} from './agenda.ts'
 
 // Original labeled examples. Multinomial naive Bayes, uniform prior, Laplace smoothing.
 const examples={
+  tutor:'tutor | quiz me | ask my document | study tutor | compare with my notes',
   agenda:'what is due today | next class | deadlines coming up | show assignments | exams tomorrow | what is on my schedule | my timetable | pending tasks',
   lecture:'watch youtube video | lecture notes | transcript highlights | open lectures | video captions | summarize a lecture',
   focus:'start focus timer | focus room | study timer | concentrate now | pomodoro | timer for studying',
@@ -30,8 +31,8 @@ export function classify(value:string):Skill|'unknown'{
   return models.map(m=>({skill:m.skill,score:tokens.reduce((s,w)=>s+Math.log((1+(m.counts.get(w)||0))/(m.n+words.size)),0)}))
     .sort((a,b)=>b.score-a.score)[0].skill
 }
-export const tools={lecture:0,replan:1,focus:2,grades:3,money:4,ask:5,discover:6}
-export const labels={lecture:'Lecture notebook',replan:'Rebuild my day',focus:'Focus room',grades:'Attendance and grades',money:'Budget',ask:'Request drafts',discover:'Discover',support:'Support',journal:'Journal',study:'Study',agenda:'Today'}
+export const tools={tutor:7,lecture:0,replan:1,focus:2,grades:3,money:4,ask:5,discover:6}
+export const labels={tutor:'Study tutor',lecture:'Lecture notebook',replan:'Rebuild my day',focus:'Focus room',grades:'Attendance and grades',money:'Budget',ask:'Request drafts',discover:'Discover',support:'Support',journal:'Journal',study:'Study',agenda:'Today'}
 export function upcoming(items:Item[],time:number){
   return items.filter(i=>!i.done&&(i.duration?i.at+i.duration*60000>time:true)).sort((a,b)=>a.at-b.at)
 }

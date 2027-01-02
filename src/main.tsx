@@ -93,7 +93,7 @@ function SaharaBloom(){
  useEffect(()=>{
    function shortcut(){
      const path=location.hash.slice(1)
-     const index=['lectures','replan','focus','grades','money','ask','discover'].indexOf(path)
+     const index=['lectures','replan','focus','grades','money','ask','discover','tutor'].indexOf(path)
      if(index>=0){launch({tool:index,query:''});show(4)}
      else if(path==='journal'||path==='today')show(path==='journal'?2:0)
      else return

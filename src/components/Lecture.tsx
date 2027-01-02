@@ -3,7 +3,7 @@ import {notes,videoId,type Point} from '../utils/lecture'
 import {useAcademic} from './AcademicData'
 
 function stamp(n:number){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
-export default function Lecture({go,active}:{active:boolean,go:(page:number)=>void}){
+export default function Lecture({go,active,transfer}:{transfer:(text:string)=>void,active:boolean,go:(page:number)=>void}){
   const {cards,setCards}=useAcademic()
   const [url,setUrl]=useState('')
   const [id,open]=useState('')
@@ -64,6 +64,11 @@ export default function Lecture({go,active}:{active:boolean,go:(page:number)=>vo
     }}/></label>
     <label>Maximum highlights<select value={size} onChange={e=>limit(+e.target.value)}>{[4,8,16,24].map(n=><option key={n}>{n}</option>)}</select></label>
     <button onClick={()=>generate(raw,size)}>Make notes</button>
+    {!!(memo.trim()||raw.trim()||points.length)&&<button onClick={()=>{
+      const text=[memo,...(points.length?points.map(p=>p.text):[raw])].filter(Boolean).join('\n')
+      if(text.length>300000)return say('Shorten your notes before sending to Tutor.')
+      transfer(text)
+    }}>Study these notes in Tutor</button>}
     <p role="status">{status}</p>
     {!!points.length&&<>
       <p>Selected excerpts, in lecture order. Edit them before saving. Changing the transcript clears these highlights.</p>

@@ -97,3 +97,14 @@ import {taskDraft} from '../src/utils/assistant.ts'
 assert.deepEqual(taskDraft('Add lab report in 2 hours',0),{title:'lab report',at:7200000})
 assert.equal(taskDraft('Add a task in 0 hours',0),null)
 assert.equal(taskDraft('send message',0),null)
+
+import {passages,readDocument} from '../src/utils/tutor.ts'
+assert.equal(classify('Open study tutor'),'tutor')
+const sample=readDocument('Trees have roots.\r\nEdges connect two vertices.')
+assert.equal(passages(sample,'What do edges connect?')[0].line,2)
+assert.equal(passages(sample,'weather forecast').length,0)
+assert.equal(passages(sample,'the and in').length,0)
+assert.equal(passages('A sentence about energy.\nA sentence about energy.','energy').length,1)
+assert.throws(()=>readDocument('bad\0data'))
+assert.throws(()=>readDocument('a'.repeat(300001)))
+console.log('Tutor source references and import validation passed')
